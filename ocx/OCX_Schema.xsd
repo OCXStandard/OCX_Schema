@@ -498,7 +498,17 @@
 		<xs:complexContent>
 			<xs:extension base="ocx:ReferenceBase_T">
 				<xs:attribute ref="ocx:GUIDRef"/>
-				<xs:attribute ref="ocx:refType" use="required"/>
+				<xs:attribute name="refType" form="qualified" use="required">
+					<xs:annotation>
+						<xs:documentation>The OCX entity type which is referenced.</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="xs:QName">
+							<xs:enumeration value="ocx:Surface"/>
+							<xs:enumeration value="ocx:SurfaceCollection"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -2402,13 +2412,26 @@
 	</xs:complexType>
 	<xs:element name="CellBoundary" type="ocx:CellBoundary_T">
 		<xs:annotation>
-			<xs:documentation>The reference to a Panel surface making up one Cell boundary.</xs:documentation>
+			<xs:documentation>The reference to a structural part making up one Cell boundary: a Panel, Plate, Stiffener, EdgeReinforcement or Pillar.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="CellBoundary_T">
 		<xs:complexContent>
 			<xs:extension base="ocx:BoundedRef_T">
-				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Panel"/>
+				<xs:attribute name="refType" form="qualified" use="required">
+					<xs:annotation>
+						<xs:documentation>The OCX entity type which bounds the cell.</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="xs:QName">
+							<xs:enumeration value="ocx:Panel"/>
+							<xs:enumeration value="ocx:Plate"/>
+							<xs:enumeration value="ocx:Stiffener"/>
+							<xs:enumeration value="ocx:EdgeReinforcement"/>
+							<xs:enumeration value="ocx:Pillar"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>

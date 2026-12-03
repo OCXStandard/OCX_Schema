@@ -24,7 +24,8 @@ Backward compatible with 3.2.0, apart from the namespace (``V330``).
 * [EndCut parameter definition #273](https://github.com/OCXStandard/OCX_Schema/issues/273): ``WebCutBackAngle`` is measured from the stiffener longitudinal direction (2023 agreement).
 
 ### Changed (backward compatible)
-* [UnboundedSurfaceRef and SurfaceCollection #278](https://github.com/OCXStandard/OCX_Schema/issues/278): added ``ocx:SurfaceCollection`` to ``refType``; ``UnboundedSurfaceRef`` accepts ``ocx:Surface`` or ``ocx:SurfaceCollection`` (``fixed`` removed).
+* [UnboundedSurfaceRef and SurfaceCollection #278](https://github.com/OCXStandard/OCX_Schema/issues/278): added ``ocx:SurfaceCollection`` to ``refType``; ``UnboundedSurfaceRef`` accepts ``ocx:Surface`` or ``ocx:SurfaceCollection``.
+* [PhysicalSpace Cell Boundary fixed to Panel #275](https://github.com/OCXStandard/OCX_Schema/issues/275): ``CellBoundary`` accepts ``ocx:Panel``, ``ocx:Plate``, ``ocx:Stiffener``, ``ocx:EdgeReinforcement`` or ``ocx:Pillar``.
 
 ### Changed
 * Misspelled cargo enumeration values corrected: ``hydrochloric acid`` and ``ethyl chloride`` added; the misspelled ``hydrochloride acid`` and ``ethyl chlorine`` are retained as deprecated values and will be removed in 4.0.0.

@@ -14,6 +14,19 @@ and this project adheres to the Python [PEP 440 versioning recommendations](http
 * ``Security`` in case of vulnerabilities.
 
 
+## [Unreleased] - 3.3.0
+
+Backward compatible with 3.2.0, apart from the namespace (``V330``).
+
+### Changed
+* Misspelled cargo enumeration values corrected: ``hydrochloric acid`` and ``ethyl chloride`` added; the misspelled ``hydrochloride acid`` and ``ethyl chlorine`` are retained as deprecated values and will be removed in 4.0.0.
+* Bracket topology (Bracket Topology Workshop, October 2026): ``Support1Limit``..``Support5Limit`` now denote bracket sides S1..S5. Corners C1..Cn and sides S1..Sn are numbered counter-clockwise about the bracket normal, starting at C1 = bracket ``Origin``. Every side is listed, using ``FreeEdgeCurve3D`` for free edges, so ``Support1Limit``..``Support3Limit`` are mandatory.
+* Bracket copes are placed by corner. ``BracketParameters`` now holds ``BracketCope`` (0..5, one per corner, with a required ``corner`` attribute 1..5); the 3.2.0 single ``FeatureCope`` is retained as a deprecated alternative. The cope's local u axis runs along side Sk and v along side Sk-1, both pointing away from corner Ck; ``CopeLength`` and ``CopeHeight`` are measured from Ck to the centre of the cope radius.
+* ``FeatureCope_T`` is unchanged from 3.2.0. ``EndCut_T`` ``FeatureCope`` cardinality raised from 0..1 to 0..n (Bracket Topology Workshop, October 2026).
+* Bracket supports (``SupportLimit_T``) are restricted to structural objects: ``PanelRef``, ``PlateRef``, ``StiffenerRef``, ``EdgeReinforcementRef``, ``PillarRef``, ``BracketRef``, or ``FreeEdgeCurve3D`` for a free edge. Grid, Surface, Seam and EdgeCurve references are no longer allowed.
+* Bracket catalogue frame defined: corner C1 (bracket ``Origin``) at (0, 0, 0), side S1 along +x (``UDirection``), bracket normal +z. The occurrence ``Transformation`` places C1 at its ``Origin`` and maps +x to ``PrimaryAxis`` and +y to ``SecondaryAxis``.
+* Bracket lap distance added per side: ``SupportLimit_T/LapDistance``, the overlap width between bracket and connected object, measured in the bracket plane perpendicular to the side.
+
 ## [3.2.0] - 2026.08.12
 
 Bump to 3.2.0 and publish release version.

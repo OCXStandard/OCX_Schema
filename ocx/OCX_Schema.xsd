@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- edited with XMLSpy v2026 (x64) (https://www.altova.com) by Ole Christian Astrup (DNV AS) -->
-<!-- Copyright 2026 Open Class 3D Exchange (OCX) Consortium (https://3docx.org)	Licensed under the Apache License, Version 2.0 (the "License") You may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0	.	Unless required by applicable law or agreed to in writing, the 3Docx standard and software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expressed or implied.	The OCX Consortium is not liable to any use whatsoever of the distributed standard or software based on the standard. See the License for the specific language governing permissions and limitations under the License.  -->
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd" xmlns:unitsml="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18" targetNamespace="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd" elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.0">
+<!-- Copyright 2027 Open Class 3D Exchange (OCX) Consortium (https://3docx.org)	Licensed under the Apache License, Version 2.0 (the "License") You may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0	.	Unless required by applicable law or agreed to in writing, the 3Docx standard and software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expressed or implied.	The OCX Consortium is not liable to any use whatsoever of the distributed standard or software based on the standard. See the License for the specific language governing permissions and limitations under the License.  -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V330//OCX_Schema.xsd" xmlns:unitsml="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18" targetNamespace="https://3docx.org/fileadmin//ocx_schema//V330//OCX_Schema.xsd" elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.0">
 	<!-- Import the NIST unitsML lite schema -->
 	<xs:import namespace="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18" schemaLocation="https://3docx.org/fileadmin/ocx_schema/unitsml/unitsmlSchema_lite-0.9.18.xsd"/>
 	<xs:element name="Header" type="ocx:Header_T">
@@ -10,7 +10,7 @@
 		</xs:annotation>
 	</xs:element>
 	<xs:annotation>
-		<xs:documentation>Copyright 2025 Open Class 3D Exchange (OCX) Consortium (https://3docx.org). Licensed under the Apache License, Version 2.0 (the "License") you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the 3Docx standard and software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expressed or implied.	The OCX Consortium is not liable to any use whatsoever of the distributed standard or software based on the standard. See the License for the specific language governing permissions and limitations under the License.</xs:documentation>
+		<xs:documentation>Copyright 2027 Open Class 3D Exchange (OCX) Consortium (https://3docx.org). Licensed under the Apache License, Version 2.0 (the "License") you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the 3Docx standard and software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either expressed or implied. The OCX Consortium is not liable to any use whatsoever of the distributed standard or software based on the standard. See the License for the specific language governing permissions and limitations under the License.</xs:documentation>
 	</xs:annotation>
 	<xs:complexType name="Header_T">
 		<xs:annotation>
@@ -20,7 +20,7 @@
 	</xs:complexType>
 	<xs:attributeGroup name="header">
 		<xs:annotation>
-			<xs:documentation>Attribute group defining the header of an XML export (time stamp, name, author .) and the public license.</xs:documentation>
+			<xs:documentation>Attribute group defining the header of an XML export (time stamp, name, author, etc.) and the public license.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="time_stamp" type="xs:dateTime" use="required">
 			<xs:annotation>
@@ -70,9 +70,9 @@
 		<xs:sequence>
 			<xs:element ref="ocx:Header"/>
 		</xs:sequence>
-		<xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="3.2.0">
+		<xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="3.3.0">
 			<xs:annotation>
-				<xs:documentation>Current XML schema version (Format - x.y.z) x : Incremented for backward incompatible changes ( Ex - Adding a required attribute, etc.) y : Major backward compatible changes [ Ex - Adding a new node ,fixing major CRs,etc.] z : Minor backward compatible changes (Ex - adding an optional attribute, etc.).</xs:documentation>
+				<xs:documentation>Current XML schema version (format x.y.z). x: Incremented for backward incompatible changes (e.g. adding a required attribute). y: Major backward compatible changes (e.g. adding a new node, fixing major CRs). z: Minor backward compatible changes (e.g. adding an optional attribute).</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="language" type="xs:language" use="optional" default="en">
@@ -140,7 +140,7 @@
 	</xs:element>
 	<xs:complexType name="DescriptionBase_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Abstract base element for all elements that needs to carry a description.</xs:documentation>
+			<xs:documentation>Abstract base element for all elements that need to carry a description.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:IdBase_T">
@@ -157,7 +157,7 @@
 	</xs:complexType>
 	<xs:complexType name="NamedEntity_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Abstract base element for all elements that needs to carry a mandatory name.</xs:documentation>
+			<xs:documentation>Abstract base element for all elements that need to carry a mandatory name.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:IdBase_T">
@@ -166,7 +166,7 @@
 				</xs:sequence>
 				<xs:attribute name="name" type="xs:string" use="required">
 					<xs:annotation>
-						<xs:documentation>An mandatory descriptive or display name.</xs:documentation>
+						<xs:documentation>A mandatory descriptive or display name.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -185,13 +185,13 @@
 	</xs:element>
 	<xs:complexType name="EntityBase_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Abstract base for all structural parts (Panel, Plate, Seam ...)information are derived.</xs:documentation>
+			<xs:documentation>Abstract base type from which all structural parts (Panel, Plate, Seam, ...) are derived.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:DescriptionBase_T">
 				<xs:attribute ref="ocx:GUIDRef" use="required">
 					<xs:annotation>
-						<xs:documentation>A globally Unique ID referring an entity in the sending application.</xs:documentation>
+						<xs:documentation>A globally unique ID referring to an entity in the sending application.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -200,7 +200,7 @@
 	<!-- Attributes -->
 	<xs:attribute name="GUIDRef" type="ocx:guid">
 		<xs:annotation>
-			<xs:documentation>A globally unique ID referring to an entity in the authoring application. The sending application creates and holds the GUID. Used to establish a unique reference to an entity persistent  between applications.</xs:documentation>
+			<xs:documentation>A globally unique ID referring to an entity in the authoring application. The sending application creates and holds the GUID. Used to establish a unique reference to an entity persistent between applications.</xs:documentation>
 		</xs:annotation>
 	</xs:attribute>
 	<xs:simpleType name="guid">
@@ -251,7 +251,7 @@
 		</xs:annotation>
 		<xs:attribute name="localRef" type="xs:IDREF" use="required">
 			<xs:annotation>
-				<xs:documentation>References to an XML objects in the scope of the current file (internal references)</xs:documentation>
+				<xs:documentation>References to XML objects in the scope of the current file (internal references)</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
@@ -288,7 +288,7 @@
 	</xs:complexType>
 	<xs:element name="SectionRef" substitutionGroup="ocx:CatalogueRef">
 		<xs:annotation>
-			<xs:documentation>A reference to the parents cross-section.</xs:documentation>
+			<xs:documentation>A reference to the parent's cross-section.</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -344,6 +344,21 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:element name="CatalogueBracketRef" type="ocx:CatalogueBracketRef_T" substitutionGroup="ocx:CatalogueRef">
+		<xs:annotation>
+			<xs:documentation>A reference to a catalogue bracket. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="CatalogueBracketRef_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of the reference to a catalogue bracket.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:CatalogueRef_T">
+				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:CatalogueBracket"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
 	<xs:element name="PlateMaterial" substitutionGroup="ocx:CatalogueRef">
 		<xs:annotation>
 			<xs:documentation>Definition of the Plate material and plate thickness.</xs:documentation>
@@ -372,7 +387,7 @@
 	<!-- Bounded References are collections of pointers to objects that has geometry-->
 	<xs:element name="BoundedRef" type="ocx:BoundedRef_T" abstract="true" substitutionGroup="ocx:ReferenceBase">
 		<xs:annotation>
-			<xs:documentation>A collection of references  to object with geometry that can be used to limit an object. ContourBounds can be added to aid resolving the closed contour</xs:documentation>
+			<xs:documentation>A collection of references to objects with geometry that can be used to limit an object. ContourBounds can be added to aid resolving the closed contour.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="BoundedRef_T" abstract="true">
@@ -531,7 +546,7 @@
 	</xs:complexType>
 	<xs:element name="StiffenerRef" substitutionGroup="ocx:BoundedRef">
 		<xs:annotation>
-			<xs:documentation>A  reference to a Stiffener.</xs:documentation>
+			<xs:documentation>A reference to a Stiffener.</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -552,7 +567,7 @@
 	</xs:complexType>
 	<xs:element name="EdgeReinforcementRef" type="ocx:EdgeReinforcementRef_T" substitutionGroup="ocx:BoundedRef">
 		<xs:annotation>
-			<xs:documentation>A reference to a structure EdgeReinforecement instance.</xs:documentation>
+			<xs:documentation>A reference to a structure EdgeReinforcement instance.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="EdgeReinforcementRef_T">
@@ -706,7 +721,7 @@
 	</xs:complexType>
 	<xs:element name="StrEdgeReinforcementRef" type="ocx:StrEdgeReinforcementRef_T" substitutionGroup="ocx:StructureRef">
 		<xs:annotation>
-			<xs:documentation>A reference to a structure EdgeReinforecement instance.</xs:documentation>
+			<xs:documentation>A reference to a structure EdgeReinforcement instance.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="StrEdgeReinforcementRef_T">
@@ -742,7 +757,7 @@
 	</xs:complexType>
 	<xs:element name="VesselRef" substitutionGroup="ocx:ReferenceBase">
 		<xs:annotation>
-			<xs:documentation>A reference to the the Vessel</xs:documentation>
+			<xs:documentation>A reference to the Vessel</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -763,7 +778,7 @@
 	</xs:complexType>
 	<xs:element name="ConnectionConfigurationRef" substitutionGroup="ocx:ReferenceBase">
 		<xs:annotation>
-			<xs:documentation>A reference to the the a stiffener connection configuration</xs:documentation>
+			<xs:documentation>A reference to a stiffener connection configuration</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -812,7 +827,7 @@
 			<xs:restriction base="xs:QName">
 				<xs:enumeration value="ocx:Panel">
 					<xs:annotation>
-						<xs:documentation>A reference to an instantiated  structure composition of type Panel.</xs:documentation>
+						<xs:documentation>A reference to an instantiated structure composition of type Panel.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="ocx:Plate">
@@ -860,6 +875,11 @@
 						<xs:documentation>A reference to a catalogue bar section.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
+				<xs:enumeration value="ocx:CatalogueBracket">
+					<xs:annotation>
+						<xs:documentation>A reference to a catalogue bracket. Introduced in 3.3.0.</xs:documentation>
+					</xs:annotation>
+				</xs:enumeration>
 				<xs:enumeration value="ocx:Cell">
 					<xs:annotation>
 						<xs:documentation>A reference to an instantiated compartment cell.</xs:documentation>
@@ -892,7 +912,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="ocx:EdgeReinforcement">
 					<xs:annotation>
-						<xs:documentation>A reference to an an edge reinforcement.</xs:documentation>
+						<xs:documentation>A reference to an edge reinforcement.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="ocx:Hole2DContour">
@@ -918,23 +938,28 @@
 	</xs:attributeGroup>
 	<xs:attribute name="geometryFormat">
 		<xs:annotation>
-			<xs:documentation>Supported  external geometry files. (As per now, only .stp files are supported).</xs:documentation>
+			<xs:documentation>Supported external geometry file formats. STEP (.stp) is the default and recommended format; .igs, .glb and .jt are allowed but may not be supported by all receiving applications.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
+				<xs:enumeration value=".glb">
+					<xs:annotation>
+						<xs:documentation>glTF binary file representing the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate). Introduced in 3.3.0.</xs:documentation>
+					</xs:annotation>
+				</xs:enumeration>
 				<xs:enumeration value=".igs">
 					<xs:annotation>
-						<xs:documentation>IGES file representing one the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate).</xs:documentation>
+						<xs:documentation>IGES file representing the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate).</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value=".jt">
 					<xs:annotation>
-						<xs:documentation>OpenJT file representing one the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate).</xs:documentation>
+						<xs:documentation>OpenJT file representing the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate).</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value=".stp">
 					<xs:annotation>
-						<xs:documentation>STEP file representing one the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate). This is the default format.</xs:documentation>
+						<xs:documentation>STEP file representing the detailed geometry of a structural part (Bracket, Stiffener, Pillar, Plate). This is the default format.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 			</xs:restriction>
@@ -961,7 +986,7 @@
 			<xs:extension base="ocx:IdBase_T">
 				<xs:choice>
 					<xs:annotation>
-						<xs:documentation>Any numbers of Occurrence or OccurrenceGroup can be present. At least one instance must exist.</xs:documentation>
+						<xs:documentation>Any number of Occurrence or OccurrenceGroup can be present. At least one instance must exist.</xs:documentation>
 					</xs:annotation>
 					<xs:element ref="ocx:Occurrence" maxOccurs="unbounded"/>
 					<xs:element ref="ocx:OccurrenceGroup" maxOccurs="unbounded"/>
@@ -999,7 +1024,7 @@
 					<xs:element ref="ocx:VesselRef"/>
 					<xs:choice>
 						<xs:annotation>
-							<xs:documentation>Any numbers of Occurrence or OccurrenceGroup can be present. At least one instance must exist.</xs:documentation>
+							<xs:documentation>Any number of Occurrence or OccurrenceGroup can be present. At least one instance must exist.</xs:documentation>
 						</xs:annotation>
 						<xs:element ref="ocx:OccurrenceGroup" maxOccurs="unbounded"/>
 						<xs:element ref="ocx:Occurrence" maxOccurs="unbounded"/>
@@ -1034,7 +1059,7 @@
 				</xs:attribute>
 				<xs:attribute name="type" type="xs:string">
 					<xs:annotation>
-						<xs:documentation>The design/product  view type</xs:documentation>
+						<xs:documentation>The design/product view type</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -1066,7 +1091,7 @@
 	</xs:element>
 	<xs:complexType name="Form_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Abstract base type  definition of the Form element.</xs:documentation>
+			<xs:documentation>Abstract base type definition of the Form element.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
@@ -1082,7 +1107,7 @@
 	<!-- ========================================================================================  -->
 	<xs:element name="Equipments" type="ocx:Equipments_T">
 		<xs:annotation>
-			<xs:documentation>Container for equipments.</xs:documentation>
+			<xs:documentation>Container for equipment.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Equipments_T">
@@ -1099,7 +1124,7 @@
 	</xs:complexType>
 	<xs:element name="Equipment" type="ocx:Equipment_T">
 		<xs:annotation>
-			<xs:documentation>Place holder for future equipment support (To be designed).</xs:documentation>
+			<xs:documentation>Placeholder for future equipment support (To be designed).</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Equipment_T">
@@ -1195,7 +1220,7 @@
 	</xs:complexType>
 	<xs:element name="Stiffener" type="ocx:Stiffener_T">
 		<xs:annotation>
-			<xs:documentation>Element describing the structure concept of type stiffeners which are attached to plating and constitutes the scantlings.</xs:documentation>
+			<xs:documentation>Element describing the structure concept of type stiffeners which are attached to plating and constitute the scantlings.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Stiffener_T">
@@ -1248,7 +1273,7 @@
 	</xs:complexType>
 	<xs:element name="Inclination" type="ocx:Inclination_T">
 		<xs:annotation>
-			<xs:documentation>The inclination of the cross-section of a stiffener or a pillar along its trace line. A vector pair giving the local orientation of the web and flange directions at the point given by the Position element. The FlangeDirection is optional and not necessary for a symmetrical cross-section. Only one inclination is necessary for a non-twisted (straight) stiffener or pillar.</xs:documentation>
+			<xs:documentation>The inclination of the cross-section of a stiffener or a pillar along its trace line. A vector pair giving the local orientation of the web and flange directions at the point given by the Position element. The FlangeDirection is mandatory, also for symmetrical cross-sections, where it determines the web material side. Only one inclination is necessary for a non-twisted (straight) stiffener or pillar.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Inclination_T">
@@ -1259,7 +1284,7 @@
 			<xs:element ref="ocx:WebDirection"/>
 			<xs:element ref="ocx:FlangeDirection">
 				<xs:annotation>
-					<xs:documentation>Direction of the stiffener flange. always required to determine the material side of symmetric profiles.</xs:documentation>
+					<xs:documentation>Direction of the stiffener flange. Always required to determine the material side of symmetric profiles.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Position"/>
@@ -1403,7 +1428,7 @@
 	</xs:element>
 	<xs:complexType name="Plate_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of Structural concept of  plates used in shipbuilding.</xs:documentation>
+			<xs:documentation>Type definition of Structural concept of plates used in shipbuilding.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:StructurePart_T">
@@ -1414,7 +1439,7 @@
 					<xs:element ref="ocx:LimitedBy" minOccurs="0"/>
 					<xs:element ref="ocx:Offset" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>The material offset form the parent surface. A material offset is measured positive along the parent surface normal vector.</xs:documentation>
+							<xs:documentation>The material offset from the parent surface. A material offset is measured positive along the parent surface normal vector.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
@@ -1436,28 +1461,140 @@
 	</xs:element>
 	<xs:complexType name="Bracket_T">
 		<xs:annotation>
-			<xs:documentation>Type definition  of Structural concept of brackets used in shipbuilding.</xs:documentation>
+			<xs:documentation>Type definition of Structural concept of brackets used in shipbuilding.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:StructurePart_T">
-				<xs:sequence>
-					<xs:element ref="ocx:BracketParameters"/>
-					<xs:element ref="ocx:PlateMaterial"/>
-					<xs:element ref="ocx:Offset" minOccurs="0"/>
-					<xs:element ref="ocx:OuterContour"/>
-					<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
-					<xs:element ref="ocx:LimitedBy" minOccurs="0"/>
-					<xs:element ref="ocx:CutBy" minOccurs="0"/>
-					<xs:element ref="ocx:InnerContour" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element ref="ocx:StiffenedBy" minOccurs="0"/>
-				</xs:sequence>
+				<xs:choice>
+					<xs:sequence>
+						<xs:annotation>
+							<xs:documentation>Mode 1: inline bracket definition.</xs:documentation>
+						</xs:annotation>
+						<xs:element ref="ocx:BracketParameters"/>
+						<xs:element ref="ocx:PlateMaterial"/>
+						<xs:element ref="ocx:Offset" minOccurs="0"/>
+						<xs:element ref="ocx:OuterContour"/>
+						<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
+						<xs:group ref="ocx:BracketTopology" minOccurs="0"/>
+						<xs:element ref="ocx:CutBy" minOccurs="0"/>
+						<xs:element ref="ocx:InnerContour" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element ref="ocx:StiffenedBy" minOccurs="0"/>
+					</xs:sequence>
+					<xs:sequence>
+						<xs:annotation>
+							<xs:documentation>Mode 2: occurrence of a catalogue bracket, introduced in 3.3.0. The Transformation maps the 2D catalogue space (z = 0) into 3D model space: its Origin is the position of corner C1 in the model, its PrimaryAxis is the model direction of catalogue +x (UDirection), and its SecondaryAxis is the model direction of catalogue +y; the bracket normal is PrimaryAxis x SecondaryAxis. The occurrence carries the variable data; the catalogue entry carries the invariant shape and parameters.</xs:documentation>
+						</xs:annotation>
+						<xs:element ref="ocx:CatalogueBracketRef"/>
+						<xs:element ref="ocx:Transformation"/>
+						<xs:element ref="ocx:PlateMaterial"/>
+						<xs:element ref="ocx:Offset" minOccurs="0"/>
+						<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
+						<xs:group ref="ocx:BracketTopology" minOccurs="0"/>
+						<xs:element ref="ocx:CutBy" minOccurs="0"/>
+						<xs:element ref="ocx:InnerContour" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element ref="ocx:StiffenedBy" minOccurs="0"/>
+					</xs:sequence>
+				</xs:choice>
 				<xs:attribute ref="ocx:functionType"/>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:complexType name="SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of one ordered bracket support limit, i.e. one bracket side. Introduced in 3.3.0. Refers to the connected structural object (Panel, Plate, Stiffener, EdgeReinforcement, Pillar or Bracket) or, for a free edge, to a free edge curve, with an optional lap distance.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:choice>
+				<xs:element ref="ocx:PanelRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by a Panel.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:PlateRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by a Plate, e.g. one plate of a panel rather than the panel as a whole.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:StiffenerRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by a Stiffener.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:EdgeReinforcementRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by an EdgeReinforcement.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:PillarRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by a Pillar.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:BracketRef">
+					<xs:annotation>
+						<xs:documentation>The bracket is supported by another Bracket.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:FreeEdgeCurve3D">
+					<xs:annotation>
+						<xs:documentation>The side is a free edge, not connected to another object.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="LapDistance" type="ocx:Quantity_T" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Bracket lap distance of this side: the overlap width between the bracket and the connected object, measured in the bracket plane perpendicular to the side, from the bracket edge to the edge of the connected object. Absence or a value of 0 means the bracket is trimmed against the connected object.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="Support1Limit" type="ocx:SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Side S1 of the bracket, from corner C1 (the bracket Origin) to corner C2. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Support2Limit" type="ocx:SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Side S2 of the bracket, from corner C2 to corner C3. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Support3Limit" type="ocx:SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Side S3 of the bracket, from corner C3 to corner C4, or back to C1 if the bracket has three sides. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Support4Limit" type="ocx:SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Side S4 of the bracket, from corner C4 to corner C5, or back to C1 if the bracket has four sides. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Support5Limit" type="ocx:SupportLimit_T">
+		<xs:annotation>
+			<xs:documentation>Side S5 of the bracket, from corner C5 back to corner C1. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:group name="BracketTopology">
+		<xs:annotation>
+			<xs:documentation>Bracket topology: EITHER the legacy unordered LimitedBy set (DEPRECATED since 3.3.0) OR the ordered Support1Limit..SupportnLimit sequence, one element per bracket side, n = 3..5. Numbering scheme: the corners C1..Cn and sides S1..Sn are numbered counter-clockwise about the bracket normal (UDirection x VDirection, right-hand rule), starting at corner C1, which is the bracket Origin. Side Sk runs from corner Ck to corner Ck+1, and side Sn closes the contour back to C1. Every side is listed; a side that is not connected to another object (a free edge) is given by FreeEdgeCurve3D.</xs:documentation>
+		</xs:annotation>
+		<xs:choice>
+			<xs:element ref="ocx:LimitedBy">
+				<xs:annotation>
+					<xs:documentation>DEPRECATED since 3.3.0 for Bracket: superseded by the ordered SupportNLimit elements. Retained for backward compatibility.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:sequence>
+				<xs:element ref="ocx:Support1Limit"/>
+				<xs:element ref="ocx:Support2Limit"/>
+				<xs:element ref="ocx:Support3Limit"/>
+				<xs:element ref="ocx:Support4Limit" minOccurs="0"/>
+				<xs:element ref="ocx:Support5Limit" minOccurs="0"/>
+			</xs:sequence>
+		</xs:choice>
+	</xs:group>
 	<xs:complexType name="StructurePart_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Type definition of  the abstract base class for structure objects representing structure concepts.</xs:documentation>
+			<xs:documentation>Type definition of the abstract base class for structure objects representing structure concepts.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
@@ -1503,7 +1640,7 @@
 	</xs:complexType>
 	<xs:element name="Hole2DContour" type="ocx:Hole2DContour_T">
 		<xs:annotation>
-			<xs:documentation>An instantiated hole defined by a reference to a hole-shape and a transformation..</xs:documentation>
+			<xs:documentation>An instantiated hole defined by a reference to a hole-shape and a transformation.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Hole2DContour_T">
@@ -1534,7 +1671,7 @@
 	</xs:element>
 	<xs:complexType name="ConnectionConfiguration_T" abstract="false">
 		<xs:annotation>
-			<xs:documentation>Type definition of the structural concept defining  end configurations for stiffeners used in shipbuilding.</xs:documentation>
+			<xs:documentation>Type definition of the structural concept defining end configurations for stiffeners used in shipbuilding.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:DescriptionBase_T">
@@ -1571,7 +1708,7 @@
 					</xs:choice>
 					<xs:choice minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>The stiffener penetrates/connects a  Plate, Pillar or another Stiffener.</xs:documentation>
+							<xs:documentation>The stiffener penetrates/connects a Plate, Pillar or another Stiffener.</xs:documentation>
 						</xs:annotation>
 						<xs:element ref="ocx:PlateRef">
 							<xs:annotation>
@@ -1593,7 +1730,7 @@
 					<xs:sequence>
 						<xs:element ref="ocx:Point3D">
 							<xs:annotation>
-								<xs:documentation>The logical geometric position of the end configuration at the stiffeners end.</xs:documentation>
+								<xs:documentation>The logical geometric position of the end configuration at the stiffener's end.</xs:documentation>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -1645,6 +1782,10 @@
 		<xs:annotation>
 			<xs:documentation>Bracket parameters necessary for the verification by the society.</xs:documentation>
 		</xs:annotation>
+		<xs:unique name="BracketCopeCornerUnique">
+			<xs:selector xpath="ocx:BracketCope"/>
+			<xs:field xpath="@corner"/>
+		</xs:unique>
 	</xs:element>
 	<xs:complexType name="BracketParameters_T">
 		<xs:annotation>
@@ -1665,13 +1806,24 @@
 			</xs:element>
 			<xs:element ref="ocx:Origin">
 				<xs:annotation>
-					<xs:documentation>The origin or root point of the Bracket</xs:documentation>
+					<xs:documentation>The origin or root point of the Bracket. It is also corner C1 of the bracket corner and side numbering (see BracketTopology).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Unose" minOccurs="0"/>
 			<xs:element ref="ocx:Vnose" minOccurs="0"/>
 			<xs:element ref="ocx:FreeEdgeRadius" minOccurs="0"/>
-			<xs:element ref="ocx:FeatureCope" minOccurs="0"/>
+			<xs:choice minOccurs="0">
+				<xs:element ref="ocx:FeatureCope">
+					<xs:annotation>
+						<xs:documentation>DEPRECATED since 3.3.0 for Bracket: superseded by BracketCope. A single cope without corner placement, retained for backward compatibility with 3.2.0.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:BracketCope" maxOccurs="5">
+					<xs:annotation>
+						<xs:documentation>Copes at the bracket corners, at most one per corner. Introduced in 3.3.0.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
 			<xs:element ref="ocx:FlangeEdgeReinforcement" minOccurs="0"/>
 		</xs:sequence>
 		<xs:attribute ref="ocx:hasEdgeReinforcement" use="required"/>
@@ -1681,6 +1833,25 @@
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute ref="ocx:reinforcementType"/>
+		<xs:attribute name="bracketShape" use="optional">
+			<xs:annotation>
+				<xs:documentation>Optional bracket shape classification. If omitted, or if the bracket is neither triangular nor rectangular, the OuterContour defines the shape. If given, the shape shall be consistent with the OuterContour. Introduced in 3.3.0.</xs:documentation>
+			</xs:annotation>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Triangular">
+						<xs:annotation>
+							<xs:documentation>A three-sided bracket with two support arms.</xs:documentation>
+						</xs:annotation>
+					</xs:enumeration>
+					<xs:enumeration value="Rectangular">
+						<xs:annotation>
+							<xs:documentation>A four-sided bracket, typically connecting parallel structures.</xs:documentation>
+						</xs:annotation>
+					</xs:enumeration>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
 	</xs:complexType>
 	<xs:attribute name="reinforcementType">
 		<xs:annotation>
@@ -1728,22 +1899,46 @@
 					<xs:documentation>The bend radius of the transition zone between bracket web and bracket flange.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="FlangeSnipeAngle" type="ocx:Quantity_T" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Snipe angle of the flange end, measured in the flange plane from the square end (a line perpendicular to the flange free edge). Absence or a value of 0 means a square flange end. Introduced in 3.3.0.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 		</xs:sequence>
+		<xs:attribute name="flangeDirection" use="optional">
+			<xs:annotation>
+				<xs:documentation>Flange direction relative to the bracket surface normal. Introduced in 3.3.0.</xs:documentation>
+			</xs:annotation>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="WithNormal">
+						<xs:annotation>
+							<xs:documentation>The flange points along the bracket surface normal.</xs:documentation>
+						</xs:annotation>
+					</xs:enumeration>
+					<xs:enumeration value="AgainstNormal">
+						<xs:annotation>
+							<xs:documentation>The flange points against the bracket surface normal.</xs:documentation>
+						</xs:annotation>
+					</xs:enumeration>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
 	</xs:complexType>
 	<xs:element name="FeatureCope" type="ocx:FeatureCope_T">
 		<xs:annotation>
-			<xs:documentation>Parameters of cope features defining additional bracket or stiffener end cut details.</xs:documentation>
+			<xs:documentation>Parameters of cope features defining additional bracket or stiffener end cut details. From 3.3.0, bracket copes should use BracketCope; FeatureCope on a bracket is deprecated.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="FeatureCope_T">
 		<xs:annotation>
-			<xs:documentation>Cope parameters.</xs:documentation>
+			<xs:documentation>Cope parameters. On a stiffener end cut, the dimensions are measured as described below; on a bracket, see BracketCope_T.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element ref="ocx:CopeRadius"/>
 			<xs:element ref="ocx:CopeLength" minOccurs="0">
 				<xs:annotation>
-					<xs:documentation>The length of the cope measured along the stiffener trace-line (X-axis)  from the end of the stiffener to the centre of the cope radius.</xs:documentation>
+					<xs:documentation>The length of the cope measured along the stiffener trace-line (X-axis) from the end of the stiffener to the centre of the cope radius.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:CopeHeight" minOccurs="0">
@@ -1752,6 +1947,30 @@
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="BracketCope" type="ocx:BracketCope_T">
+		<xs:annotation>
+			<xs:documentation>A cope at a bracket corner. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="BracketCope_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of a cope at a bracket corner. A bracket cope can only sit at a corner. The cope's local u-v space has its origin at corner Ck. The local u direction runs along side Sk, away from Ck; the local v direction runs along side Sk-1 (Sn for C1), away from Ck. Corners and sides are numbered as defined for BracketTopology. CopeLength is measured along u and CopeHeight along v, from Ck to the centre of the cope radius. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:FeatureCope_T">
+				<xs:attribute name="corner" use="required">
+					<xs:annotation>
+						<xs:documentation>The number k of the bracket corner Ck at which the cope sits.</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="xs:positiveInteger">
+							<xs:maxInclusive value="5"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
 	</xs:complexType>
 	<xs:complexType name="EndCut_T">
 		<xs:annotation>
@@ -1765,7 +1984,11 @@
 					<xs:element ref="ocx:WebNoseHeight" minOccurs="0"/>
 					<xs:element ref="ocx:FlangeCutBackAngle" minOccurs="0"/>
 					<xs:element ref="ocx:FlangeNoseHeight" minOccurs="0"/>
-					<xs:element ref="ocx:FeatureCope" minOccurs="0"/>
+					<xs:element ref="ocx:FeatureCope" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Cope features of the end cut. Cardinality raised from 0..1 to 0..n in 3.3.0.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 				<xs:attribute name="symmetricFlange" type="xs:boolean" default="false">
 					<xs:annotation>
@@ -1970,7 +2193,7 @@
 			</xs:element>
 			<xs:element ref="ocx:PhysicalDryWeight" minOccurs="0">
 				<xs:annotation>
-					<xs:documentation> The physical volumetric dry weight  of the structure part</xs:documentation>
+					<xs:documentation> The physical volumetric dry weight of the structure part</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:PhysicalCenterOfGravity" minOccurs="0"/>
@@ -2003,7 +2226,7 @@
 	</xs:complexType>
 	<xs:complexType name="CutBy_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of  a structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves.</xs:documentation>
+			<xs:documentation>Type definition of a structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves.</xs:documentation>
 		</xs:annotation>
 		<xs:choice maxOccurs="unbounded">
 			<xs:element ref="ocx:Hole2DContour" maxOccurs="unbounded"/>
@@ -2012,12 +2235,12 @@
 	</xs:complexType>
 	<xs:element name="StiffenedBy" type="ocx:StiffenedBy_T">
 		<xs:annotation>
-			<xs:documentation>Structural concept defining the stiffeners which belongs to a panel.</xs:documentation>
+			<xs:documentation>Structural concept defining the stiffeners which belong to a panel.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="StiffenedBy_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the structural concept defining the stiffeners which belongs to a panel as a choice of a Stiffener or EdgeReinforcement.</xs:documentation>
+			<xs:documentation>Type definition of the structural concept defining the stiffeners which belong to a panel as a choice of a Stiffener or EdgeReinforcement.</xs:documentation>
 		</xs:annotation>
 		<xs:choice maxOccurs="unbounded">
 			<xs:element ref="ocx:Stiffener" maxOccurs="unbounded"/>
@@ -2042,12 +2265,12 @@
 	<!-- ========================================================================================  -->
 	<xs:element name="PhysicalSpace" type="ocx:PhysicalSpace_T">
 		<xs:annotation>
-			<xs:documentation>The concept of a physical compartment representing a closed volume (space) defined by  enclosing  structure panels.</xs:documentation>
+			<xs:documentation>The concept of a physical compartment representing a closed volume (space) defined by enclosing structure panels.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="PhysicalSpace_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  concept of a physical compartment representing a closed volume (space) defined by  enclosing  structure panels.</xs:documentation>
+			<xs:documentation>Type definition of the concept of a physical compartment representing a closed volume (space) defined by enclosing structure panels.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
@@ -2067,6 +2290,7 @@
 					</xs:choice>
 				</xs:sequence>
 				<xs:attribute ref="ocx:compartmentPurpose" use="required"/>
+				<xs:attribute ref="ocx:userDefinedPurpose"/>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -2084,7 +2308,7 @@
 				<xs:choice maxOccurs="unbounded">
 					<xs:element ref="ocx:Compartment">
 						<xs:annotation>
-							<xs:documentation>The  concept of a compartment part of the vessel arrangement  representing a CLOSED volume (space) defined by  enclosing surface geometry.</xs:documentation>
+							<xs:documentation>The concept of a compartment part of the vessel arrangement representing a CLOSED volume (space) defined by enclosing surface geometry.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:PhysicalSpace"/>
@@ -2099,7 +2323,7 @@
 	</xs:element>
 	<xs:complexType name="Compartment_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  concept of a compartment part of the vessel capacity plan representing a closed volume (space) defined by  enclosing  structure panels.</xs:documentation>
+			<xs:documentation>Type definition of the concept of a compartment part of the vessel capacity plan representing a closed volume (space) defined by enclosing structure panels.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
@@ -2118,6 +2342,7 @@
 					</xs:choice>
 				</xs:sequence>
 				<xs:attribute ref="ocx:compartmentPurpose" use="required"/>
+				<xs:attribute ref="ocx:userDefinedPurpose"/>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -2233,7 +2458,7 @@
 		<xs:sequence>
 			<xs:element ref="ocx:Density">
 				<xs:annotation>
-					<xs:documentation>The density of  ballast, bunker or dry cargo content.</xs:documentation>
+					<xs:documentation>The density of ballast, bunker or dry cargo content.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:StowageFactor" minOccurs="0"/>
@@ -2244,7 +2469,7 @@
 	</xs:complexType>
 	<xs:element name="UnitCargo" type="ocx:UnitCargo_T">
 		<xs:annotation>
-			<xs:documentation>The UnitCargo type is intended for spaces carrying a type of dry cargo that that is packed or comprises discrete units that can be loaded and stored individually on the ship. Ref. is made to ISO 10303-215:2004.</xs:documentation>
+			<xs:documentation>The UnitCargo type is intended for spaces carrying a type of dry cargo that is packed or comprises discrete units that can be loaded and stored individually on the ship. Ref. is made to ISO 10303-215:2004.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="UnitCargo_T">
@@ -2260,12 +2485,12 @@
 	</xs:element>
 	<xs:complexType name="LiquidCargo_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of  Liquid cargo physical properties.</xs:documentation>
+			<xs:documentation>Type definition of Liquid cargo physical properties.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element ref="ocx:Density">
 				<xs:annotation>
-					<xs:documentation>The density of  ballast, bunker or liquid cargo content.</xs:documentation>
+					<xs:documentation>The density of ballast, bunker or liquid cargo content.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:CarriagePressure" minOccurs="0"/>
@@ -2274,17 +2499,17 @@
 	</xs:complexType>
 	<xs:element name="GaseousCargo" type="ocx:GaseousCargo_T">
 		<xs:annotation>
-			<xs:documentation>Liquid cargo properties, reference is made to ISO 10303-215:2004. A Gaseous cargo is a type of Cargo that has a natural condition of a non-solid, non-liquid gaseous state.</xs:documentation>
+			<xs:documentation>Gaseous cargo properties, reference is made to ISO 10303-215:2004. A gaseous cargo is a type of Cargo that has a natural condition of a non-solid, non-liquid gaseous state.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="GaseousCargo_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of  Liquid cargo physical properties.</xs:documentation>
+			<xs:documentation>Type definition of Liquid cargo physical properties.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element ref="ocx:Density">
 				<xs:annotation>
-					<xs:documentation>The density specifies the  of  cargo density.</xs:documentation>
+					<xs:documentation>The density of the gaseous cargo.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:CarriagePressure" minOccurs="0"/>
@@ -2329,7 +2554,7 @@
 	</xs:element>
 	<xs:element name="AirPipeHeight" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The AirpipeHeight specifies height from the baseline to the top of the air pipe, if any.</xs:documentation>
+			<xs:documentation>The AirpipeHeight specifies the height from the baseline to the top of the air pipe, if any.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="CenterOfGravity" type="ocx:Point3D_T">
@@ -2349,7 +2574,7 @@
 	</xs:element>
 	<xs:element name="FillingHeight" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The filling_height specifies the maximum height for filling of the tank compartment.</xs:documentation>
+			<xs:documentation>The FillingHeight specifies the maximum height for filling of the tank compartment.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="StowageFactor" type="ocx:Quantity_T">
@@ -2367,6 +2592,11 @@
 			<xs:documentation>The natural angle of repose specifies the angle naturally subtended with the horizontal by the upper surface of the conic pile, made by the bulk cargo when loaded into a hold by a chute using gravity alone.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+	<xs:attribute name="userDefinedPurpose" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>The compartment function or purpose when compartmentPurpose is user_defined. Shall be given if, and only if, compartmentPurpose="user_defined". Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:attribute>
 	<xs:attribute name="compartmentPurpose">
 		<xs:annotation>
 			<xs:documentation>The compartment functions or purpose after ISO 10303-215:2004.</xs:documentation>
@@ -2430,7 +2660,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="centre_tank">
 					<xs:annotation>
-						<xs:documentation> The compartment is a tank that occupies a large part of a ship cross section and that is symmetrical to the ship centre line.EXAMPLE: Crude oil tankers often have several centre tanks.</xs:documentation>
+						<xs:documentation> The compartment is a tank that occupies a large part of a ship cross section and that is symmetrical to the ship centre line. EXAMPLE: Crude oil tankers often have several centre tanks.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="chainlocker">
@@ -2495,7 +2725,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="duct_keel">
 					<xs:annotation>
-						<xs:documentation> The compartment is located between the bottom and the inner bottom running along the the centre line of the ship. </xs:documentation>
+						<xs:documentation> The compartment is located between the bottom and the inner bottom running along the centre line of the ship. </xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="electric_motor_room">
@@ -2545,7 +2775,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="insulated_tank">
 					<xs:annotation>
-						<xs:documentation> The compartment is a container constructed to hold one or more thermally insulated tanks for liquids </xs:documentation>
+						<xs:documentation> The compartment is a container constructed to hold one or more thermally insulated tanks for liquids.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="lounge">
@@ -2595,7 +2825,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="settling_tank">
 					<xs:annotation>
-						<xs:documentation> The compartment is a fuel oil tank used for separating entrained water from oil</xs:documentation>
+						<xs:documentation> The compartment is a fuel oil tank used for separating entrained water from oil.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="shaft_tunnel">
@@ -2665,7 +2895,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="user_defined">
 					<xs:annotation>
-						<xs:documentation> The compartment function is other than one of the pre-defined values and is specified by the user_def_function attribute.</xs:documentation>
+						<xs:documentation>The compartment function is other than one of the pre-defined values and is specified by the userDefinedPurpose attribute.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="void">
@@ -2693,7 +2923,7 @@
 	</xs:attribute>
 	<xs:attribute name="bulkCargoType">
 		<xs:annotation>
-			<xs:documentation>bulk cargo types after ISO 10303-215:2004.</xs:documentation>
+			<xs:documentation>Bulk cargo types after ISO 10303-215:2004.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -2714,7 +2944,7 @@
 				</xs:enumeration>
 				<xs:enumeration value="general">
 					<xs:annotation>
-						<xs:documentation>The bulk cargo is of a general,non-specific type.</xs:documentation>
+						<xs:documentation>The bulk cargo is of a general, non-specific type.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="grain">
@@ -2752,7 +2982,7 @@
 	</xs:attribute>
 	<xs:attribute name="unitCargoType">
 		<xs:annotation>
-			<xs:documentation>Unit  cargo types after ISO 10303-215:2004.</xs:documentation>
+			<xs:documentation>Unit cargo types after ISO 10303-215:2004.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -2870,9 +3100,14 @@
 						<xs:documentation>The cargo is fresh water.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
+				<xs:enumeration value="hydrochloric acid">
+					<xs:annotation>
+						<xs:documentation>The cargo is hydrochloric acid.</xs:documentation>
+					</xs:annotation>
+				</xs:enumeration>
 				<xs:enumeration value="hydrochloride acid">
 					<xs:annotation>
-						<xs:documentation>The cargo is hydrochloride acid.</xs:documentation>
+						<xs:documentation>DEPRECATED since 3.3.0: misspelling of "hydrochloric acid". Retained for backward compatibility; use "hydrochloric acid".</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="lubricating oil">
@@ -2940,7 +3175,7 @@
 	</xs:attribute>
 	<xs:attribute name="gaseousCargoType">
 		<xs:annotation>
-			<xs:documentation>Gaseous  cargo types after ISO 10303-215:2004.</xs:documentation>
+			<xs:documentation>Gaseous cargo types after ISO 10303-215:2004.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -2994,9 +3229,14 @@
 						<xs:documentation>The cargo is ethylene.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
+				<xs:enumeration value="ethyl chloride">
+					<xs:annotation>
+						<xs:documentation>The cargo is ethyl chloride.</xs:documentation>
+					</xs:annotation>
+				</xs:enumeration>
 				<xs:enumeration value="ethyl chlorine">
 					<xs:annotation>
-						<xs:documentation>The cargo is ethyl chlorine.</xs:documentation>
+						<xs:documentation>DEPRECATED since 3.3.0: misspelling of "ethyl chloride". Retained for backward compatibility; use "ethyl chloride".</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="ethylene oxide">
@@ -3129,14 +3369,14 @@
 	</xs:element>
 	<xs:complexType name="Surface_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  Abstract base class for surface definitions.</xs:documentation>
+			<xs:documentation>Type definition of the abstract base class for surface definitions.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:GeometryRepresentation_T">
 				<xs:sequence>
 					<xs:element ref="ocx:FaceBoundaryCurve" minOccurs="0" maxOccurs="unbounded">
 						<xs:annotation>
-							<xs:documentation> A collection of 3D curves making up a closed boundary. To be used whenever the surface need to be bounded.</xs:documentation>
+							<xs:documentation> A collection of 3D curves making up a closed boundary. To be used whenever the surface needs to be bounded.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:PointOnSurface">
@@ -3267,7 +3507,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="Sweep" type="ocx:Sweep_T">
 		<xs:annotation>
-			<xs:documentation>Definition of the sweep extent  by a direction and sweep  length.</xs:documentation>
+			<xs:documentation>Definition of the sweep extent by a direction and sweep length.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Sweep_T">
@@ -3313,7 +3553,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="NURBSSurface" type="ocx:NURBSSurface_T" substitutionGroup="ocx:Surface">
 		<xs:annotation>
-			<xs:documentation>Non-uniform rational basis surface definition defined by a net (grid) of polynomial basis functions  in U and V direction.</xs:documentation>
+			<xs:documentation>Non-uniform rational basis surface definition defined by a net (grid) of polynomial basis functions in U and V direction.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="NURBSSurface_T">
@@ -3325,7 +3565,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				<xs:sequence>
 					<xs:element ref="ocx:U_NURBSproperties">
 						<xs:annotation>
-							<xs:documentation>Properties of the basis function in V direction.</xs:documentation>
+							<xs:documentation>Properties of the basis function in U direction.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:UknotVector"/>
@@ -3342,12 +3582,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="Plane3D" type="ocx:Plane3D_T" substitutionGroup="ocx:Surface">
 		<xs:annotation>
-			<xs:documentation>Definition of a  Planar surface defined by Root Point and Normal.</xs:documentation>
+			<xs:documentation>Definition of a Planar surface defined by Root Point and Normal.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Plane3D_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of a  Planar surface defined by Root Point and Normal.</xs:documentation>
+			<xs:documentation>Type definition of a Planar surface defined by Root Point and Normal.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:Surface_T">
@@ -3382,7 +3622,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="SurfaceCollection" type="ocx:SurfaceCollection_T">
 		<xs:annotation>
-			<xs:documentation>A collection of any number of surfaces. The surfaces have to be connected (no dis-joint surfaces). Most typically the SurfaceCollection will include the outer shell geometry definition of the vessel.</xs:documentation>
+			<xs:documentation>A collection of any number of surfaces. The surfaces have to be connected (no disjoint surfaces). Most typically the SurfaceCollection will include the outer shell geometry definition of the vessel.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="SurfaceCollection_T">
@@ -3465,7 +3705,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 					</xs:element>
 					<xs:element ref="ocx:Normal">
 						<xs:annotation>
-							<xs:documentation>The normal vector of the    the circle plane.</xs:documentation>
+							<xs:documentation>The normal vector of the circle plane.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -3484,7 +3724,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="Ellipse3D_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of An ellipse in 3D space.</xs:documentation>
+			<xs:documentation>Type definition of an ellipse in 3D space.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:Curve3D_T">
@@ -3496,7 +3736,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 					</xs:element>
 					<xs:element ref="ocx:MajorDiameter">
 						<xs:annotation>
-							<xs:documentation>The ellipse major diameter. It is expected that MajorDiameter  MinorDiameter.</xs:documentation>
+							<xs:documentation>The ellipse major diameter. It is expected that MajorDiameter &gt;= MinorDiameter.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:MinorDiameter">
@@ -3584,7 +3824,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="CompositeCurve3D_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of a composite curve composed of a collection of Line3D, CircumArc3D and/or NURBS segments..</xs:documentation>
+			<xs:documentation>Type definition of a composite curve composed of a collection of Line3D, CircumArc3D and/or NURBS segments.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:Curve3D_T">
@@ -3599,7 +3839,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="NURBS3D" type="ocx:NURBS3D_T" substitutionGroup="ocx:Curve3D">
 		<xs:annotation>
-			<xs:documentation>Non-Uniform Rational Spline Base curve definition.</xs:documentation>
+			<xs:documentation>Non-uniform rational B-spline (NURBS) curve definition.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="NURBS3D_T">
@@ -3618,7 +3858,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="CircumArc3D" type="ocx:CircumArc3D_T" substitutionGroup="ocx:Curve3D">
 		<xs:annotation>
-			<xs:documentation>3D Line/Arc representation. Represents a semicircle uniquely defined by three points in 3D space given by the start position, intermediate position and the end position..</xs:documentation>
+			<xs:documentation>3D Line/Arc representation. Represents a semicircle uniquely defined by three points in 3D space given by the start position, intermediate position and the end position.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="CircumArc3D_T">
@@ -3689,7 +3929,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				<xs:extension base="ocx:Contour3D_T">
 					<xs:attribute name="isUVspace" type="xs:boolean" default="false">
 						<xs:annotation>
-							<xs:documentation>If set to True, the FacBoundaryCurve is defined in the parametric UV space. The Pont3D X and Y correspond to U and V, while the Z coordinate is disregarded. The default is False, i.e., the FaceBoundaryCurve is defined in 3D space.</xs:documentation>
+							<xs:documentation>If set to True, the FaceBoundaryCurve is defined in the parametric UV space. The Point3D X and Y correspond to U and V, while the Z coordinate is disregarded. The default is False, i.e., the FaceBoundaryCurve is defined in 3D space.</xs:documentation>
 						</xs:annotation>
 					</xs:attribute>
 				</xs:extension>
@@ -3722,7 +3962,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:element name="KnotVector">
 		<xs:annotation>
-			<xs:documentation>The knot-vector is a list of  size m=+n-1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consists of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a knot value can be repeated up to p+1 times.</xs:documentation>
+			<xs:documentation>The knot-vector is a list of m=n+p+1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consists of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a knot value can be repeated up to p+1 times.</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -3736,18 +3976,18 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="value" type="ocx:doubleListType" use="required">
 			<xs:annotation>
-				<xs:documentation>The list of knots separated by  white space. Knots must be provided in increasing order.</xs:documentation>
+				<xs:documentation>The list of knots separated by white space. Knots must be provided in non-decreasing order; a knot value may be repeated to express multiplicity.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
 	<xs:element name="UknotVector" type="ocx:KnotVector_T">
 		<xs:annotation>
-			<xs:documentation>The knot-vector in U direction is a list of  size m=+n-1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consist of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a  knot value can be repeated up to p+1 times.</xs:documentation>
+			<xs:documentation>The knot-vector in U direction is a list of m=n+p+1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consists of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a knot value can be repeated up to p+1 times.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="VknotVector" type="ocx:KnotVector_T">
 		<xs:annotation>
-			<xs:documentation>The knot-vector in V direction is a list of  size m=+n-1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consist of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a  knot value can be repeated up to p+1 times.</xs:documentation>
+			<xs:documentation>The knot-vector in V direction is a list of m=n+p+1 knots where p is the polynomial basis degree and n is the number of control points. The knot vector consists of a non-decreasing sequence of values. Knot multiplicities can be included. A knot multiplicity means that a knot value can be repeated up to p+1 times.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="ControlPoint">
@@ -3773,7 +4013,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="ControlPtList">
 		<xs:annotation>
-			<xs:documentation>List of control points (X,Y,Z) and their optional weights.  The array length N=degree+1. A minimum of 2 control points is necessary to define a curve.</xs:documentation>
+			<xs:documentation>List of control points (X,Y,Z) and their optional weights. The number of control points n must be at least degree+1, and never less than 2. The number of knots is m = n + degree + 1.</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -3788,7 +4028,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:ControlPoint" minOccurs="2" maxOccurs="unbounded">
 				<xs:annotation>
-					<xs:documentation>The number of control points mist be minimum 2. The control point is composed of point in 3D space and an optional weight.</xs:documentation>
+					<xs:documentation>The number of control points must be minimum 2. The control point is composed of point in 3D space and an optional weight.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -3810,7 +4050,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="numKnots" type="xs:long" use="required">
 			<xs:annotation>
-				<xs:documentation>numKnots: m=(p+n-1) numbers, where p is the polynomial basis degree and n is the number of control points.</xs:documentation>
+				<xs:documentation>numKnots: m=n+p+1 numbers, where p is the polynomial basis degree and n is the number of control points.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="form" type="ocx:curveForm_enum" use="optional" default="Open">
@@ -3820,7 +4060,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="isRational" type="xs:boolean" use="optional" default="false">
 			<xs:annotation>
-				<xs:documentation>The default is non-rational basis functions (isRational=false). Rational refers to the underlying mathematical representation. This property allows NURBS to represent exact conics (such as parabolic curves, circles, and ellipses) in addition to free-form curves. To define conical curve types set isRational=true.</xs:documentation>
+				<xs:documentation>The default is non-rational basis functions (isRational=false). Rational refers to the underlying mathematical representation. This property allows NURBS to represent exact conics (such as parabolic curves, circles, and ellipses) in addition to free-form curves. To define conic curve types set isRational=true.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:attributeGroup>
@@ -3856,7 +4096,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 			</xs:enumeration>
 			<xs:enumeration value="Periodic">
 				<xs:annotation>
-					<xs:documentation>A closed curve form wit C1 continuity.</xs:documentation>
+					<xs:documentation>A closed curve form with C1 continuity.</xs:documentation>
 				</xs:annotation>
 			</xs:enumeration>
 		</xs:restriction>
@@ -3876,12 +4116,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<!-- ========================================================================================  -->
 	<xs:element name="CoordinateSystem" type="ocx:CoordinateSystem_T">
 		<xs:annotation>
-			<xs:documentation>A right-handed orthogonal Cartesian coordinate system. Used to define the vessel coordinate system definition., either in world coordinates (mandatory) or as additional local systems if necessary.</xs:documentation>
+			<xs:documentation>A right-handed orthogonal Cartesian coordinate system. Used to define the vessel coordinate system definition, either in world coordinates (mandatory) or as additional local systems if necessary.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="CoordinateSystem_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the vessel coordinate system A right-handed orthogonal Cartesian coordinate system.</xs:documentation>
+			<xs:documentation>Type definition of the vessel coordinate system: a right-handed orthogonal Cartesian coordinate system.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
@@ -3901,7 +4141,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="LocalCartesian" type="ocx:Transformation_T">
 		<xs:annotation>
-			<xs:documentation>To specify a Local (Orthogonal) Axis System Origin and two of the local X,Y,Z axis need to be specified. When used to specify a Plane the XY (UV) plane is considered. Optional if the coordinate system is referring to the global coordinate frame (world coordinates)</xs:documentation>
+			<xs:documentation>To specify a Local (Orthogonal) Axis System Origin and two of the local X,Y,Z axes need to be specified. When used to specify a Plane the XY (UV) plane is considered. Optional if the coordinate system is referring to the global coordinate frame (world coordinates)</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="RefPlanes_T">
@@ -3933,7 +4173,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 					</xs:sequence>
 					<xs:attribute name="isReversed" type="xs:boolean" default="false">
 						<xs:annotation>
-							<xs:documentation>For most vessels the X reference positions are given aft to forward which is the default. Set isReversed=true if  the frame positions are given from fore to aft  (normally this is the case for naval vessels).</xs:documentation>
+							<xs:documentation>For most vessels the X reference positions are given aft to forward which is the default. Set isReversed=true if the frame positions are given from fore to aft (normally this is the case for naval vessels).</xs:documentation>
 						</xs:annotation>
 					</xs:attribute>
 				</xs:extension>
@@ -3982,7 +4222,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="Transformation" type="ocx:Transformation_T">
 		<xs:annotation>
-			<xs:documentation>A concept specifying a local (orthogonal) axis system. The Origin and two of the local X,Y,Z axis have to be specified. When used to specify a Plane the XY (UV) plane is considered. The third axis is found by the cross product of the primary and secondary axis.</xs:documentation>
+			<xs:documentation>A concept specifying a local (orthogonal) axis system. The Origin and two of the local X,Y,Z axes have to be specified. When used to specify a Plane the XY (UV) plane is considered. The third axis is found by the cross product of the primary and secondary axis.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Transformation_T">
@@ -4024,7 +4264,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="DistanceToAP" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The offset  of  frame zero (#0) from the After Perpendicular (AP). The default is zero offset (#0 is located at AP)</xs:documentation>
+			<xs:documentation>The offset of frame zero (#0) from the After Perpendicular (AP). The default is zero offset (#0 is located at AP)</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<!-- ===================================================  -->
@@ -4082,12 +4322,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:element name="Point3D" type="ocx:Point3D_T">
 		<xs:annotation>
-			<xs:documentation>Compact definition of  a point in 3D space composed of  a sequence of three double values representing X, Y and Z coordinate values all of the same unit given by the unit ID.</xs:documentation>
+			<xs:documentation>Compact definition of a point in 3D space composed of a sequence of three double values representing X, Y and Z coordinate values all of the same unit given by the unit ID.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Point3D_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of a compact definition of  a point in 3D space composed of  a list of 3 X, Y and Z coordinate values all of same unit given by the unit ID.</xs:documentation>
+			<xs:documentation>Type definition of a compact definition of a point in 3D space composed of a list of 3 X, Y and Z coordinate values all of same unit given by the unit ID.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="coordinates" type="ocx:doubleListType" use="required"/>
 		<xs:attribute name="unit" type="xs:IDREF" use="required"/>
@@ -4109,7 +4349,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:element name="ContourBounds" type="ocx:ContourBounds_T">
 		<xs:annotation>
-			<xs:documentation>The definition of a contour bound.The contour bound defines the contour curve start and end points.</xs:documentation>
+			<xs:documentation>The definition of a contour bound. The contour bound defines the contour curve start and end points.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="ContourBounds_T">
@@ -4128,12 +4368,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="ContourStart" type="ocx:Point3D_T">
 		<xs:annotation>
-			<xs:documentation>The start point  of the LimitedBy  contour curve.</xs:documentation>
+			<xs:documentation>The start point of the LimitedBy contour curve.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="ContourEnd" type="ocx:Point3D_T">
 		<xs:annotation>
-			<xs:documentation>The end point  of the LimitedBy  contour curve.</xs:documentation>
+			<xs:documentation>The end point of the LimitedBy contour curve.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<!-- ========================================================================================  -->
@@ -4141,7 +4381,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<!-- ========================================================================================  -->
 	<xs:attribute name="functionType">
 		<xs:annotation>
-			<xs:documentation>The structure function type giving the structure property function. Follows STEP AP218 coding and IACS Rec 82 Glossary.  Enumerator of structure functions which shall be assigned to the parent structure concept.</xs:documentation>
+			<xs:documentation>The structure function type giving the structure property function. Follows STEP AP218 coding and IACS Rec 82 Glossary. Enumerator of structure functions which shall be assigned to the parent structure concept.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -4262,37 +4502,37 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="FOUNDATION">
 					<xs:annotation>
-						<xs:documentation>Supporting foundation structure .</xs:documentation>
+						<xs:documentation>Supporting foundation structure.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="FOUNDATION: Engine">
 					<xs:annotation>
-						<xs:documentation>Engine foundation including foundation top plate .</xs:documentation>
+						<xs:documentation>Engine foundation including foundation top plate.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="HATCHWAY_COAMING">
 					<xs:annotation>
-						<xs:documentation>Hatch Coming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
+						<xs:documentation>Hatch Coaming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="HATCHWAY_COAMING: End coaming">
 					<xs:annotation>
-						<xs:documentation>Hatch Coming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
+						<xs:documentation>Hatch Coaming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="HATCHWAY_COAMING: Side coaming">
 					<xs:annotation>
-						<xs:documentation>Hatch Coming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
+						<xs:documentation>Hatch Coaming is the vertical plating built around the hatchways to prevent water from entering the hold and to serve as a framework for the hatch covers.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="HATCH_COVER">
 					<xs:annotation>
-						<xs:documentation>Hatch Covers are wooden or steel covers fitted over a hatchway to prevent the ingress of water into the ship s hold and may also be the supporting structure for deck cargo.</xs:documentation>
+						<xs:documentation>Hatch Covers are wooden or steel covers fitted over a hatchway to prevent the ingress of water into the ship's hold and may also be the supporting structure for deck cargo.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="HATCH_COVER: Hatch top">
 					<xs:annotation>
-						<xs:documentation>Hatch Covers are wooden or steel covers fitted over a hatchway to prevent the ingress of water into the ship s hold and may also be the supporting structure for deck cargo.</xs:documentation>
+						<xs:documentation>Hatch Covers are wooden or steel covers fitted over a hatchway to prevent the ingress of water into the ship's hold and may also be the supporting structure for deck cargo.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="LONGITUDINAL">
@@ -4337,12 +4577,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="LONGITUDINAL: Hopper side lower">
 					<xs:annotation>
-						<xs:documentation>Hopper Side Tanks are tanks used for ballast or for stability when carrying certain cargoes in bulk carriers. Also referred to as upper wing ballast tanks.</xs:documentation>
+						<xs:documentation>Hopper Side Tanks are tanks used for ballast or for stability when carrying certain cargoes in bulk carriers. Also referred to as lower wing ballast tanks.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="LONGITUDINAL: Hopper side upper">
 					<xs:annotation>
-						<xs:documentation>Hopper Side Tanks are tanks used for ballast or for stability when carrying certain cargoes in bulk carriers. Also referred to as lower wing ballast tanks.	.</xs:documentation>
+						<xs:documentation>Hopper Side Tanks are tanks used for ballast or for stability when carrying certain cargoes in bulk carriers. Also referred to as upper wing ballast tanks.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="LONGITUDINAL: Inner bottom">
@@ -4407,12 +4647,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="PLATING: Shedder">
 					<xs:annotation>
-						<xs:documentation>Shedder Plates are slanted plates fitted in dry cargo holds to prevent undesired pockets of cargo. The term is also commonly applied to slanted plates that are fitted to improve the structural stability of corrugated bulkheads and framing members..</xs:documentation>
+						<xs:documentation>Shedder Plates are slanted plates fitted in dry cargo holds to prevent undesired pockets of cargo. The term is also commonly applied to slanted plates that are fitted to improve the structural stability of corrugated bulkheads and framing members.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="SHEER_STRAKE">
 					<xs:annotation>
-						<xs:documentation>Sheer strake is the top strake of a ships side shell plating.</xs:documentation>
+						<xs:documentation>Sheer strake is the top strake of a ship's side shell plating.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="SHELL">
@@ -4422,7 +4662,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="SHELL: Bilge keel">
 					<xs:annotation>
-						<xs:documentation>Bilge Keel is a piece of plate set perpendicular to a ship’s shell along her bilges for about one third her length to reduce rolling..</xs:documentation>
+						<xs:documentation>Bilge Keel is a piece of plate set perpendicular to a ship’s shell along her bilges for about one third of her length to reduce rolling.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="SHELL: Bilge strake">
@@ -4447,7 +4687,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="SHELL: Inner side shell">
 					<xs:annotation>
-						<xs:documentation>The watertight shell plating located at the inners side of the hull.</xs:documentation>
+						<xs:documentation>The watertight shell plating located at the inner side of the hull.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="SHELL: Superstructure side">
@@ -4611,17 +4851,17 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 			<xs:restriction base="xs:string">
 				<xs:enumeration value="NonTight">
 					<xs:annotation>
-						<xs:documentation>The panel or plate in not water tight.</xs:documentation>
+						<xs:documentation>The panel or plate is not watertight.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="WaterTight">
 					<xs:annotation>
-						<xs:documentation>The panel or plate in water tight.</xs:documentation>
+						<xs:documentation>The panel or plate is watertight.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="GasTight">
 					<xs:annotation>
-						<xs:documentation>The panel or plate in gas tight, but not water tight.</xs:documentation>
+						<xs:documentation>The panel or plate is gastight, but not watertight.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Undefined">
@@ -4660,6 +4900,11 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 					<xs:element ref="ocx:HoleShapeCatalogue" minOccurs="0">
 						<xs:annotation>
 							<xs:documentation>Catalogue of 2D hole shapes.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element ref="ocx:BracketCatalogue" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Catalogue of standard bracket definitions. Introduced in 3.3.0.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -4707,7 +4952,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="PrincipalParticulars_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  main vessel particulars required by the Society.</xs:documentation>
+			<xs:documentation>Type definition of the main vessel particulars required by the Society.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element ref="ocx:Lpp"/>
@@ -4721,12 +4966,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 			<xs:element ref="ocx:FreeboardLength"/>
 			<xs:element ref="ocx:NormalBallastDraught" minOccurs="0">
 				<xs:annotation>
-					<xs:documentation>is defined as the minimum design normal ballast draught amidships (measured in meters). At this draught, the strength requirements for the ship's structure are met. It represents the minimum draught of any ballast condition in the loading manual, and covers both departure and arrival conditions.</xs:documentation>
+					<xs:documentation>The minimum design normal ballast draught amidships, Tnb, in m, at which the strength requirements for the ship's structure are met.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:MinimumBallastDraught" minOccurs="0">
 				<xs:annotation>
-					<xs:documentation>This represents the lowest draught in any ballast condition that is allowed by the loading manual, including both departure and arrival conditions.</xs:documentation>
+					<xs:documentation>The minimum ballast draught amidships, in m: the lowest draught in any ballast condition in the loading manual, including both departure and arrival conditions.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:HeavyBallastDraught" minOccurs="0">
@@ -4748,7 +4993,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:sequence>
 		<xs:attribute name="hasDeadweightLessThan" type="xs:boolean">
 			<xs:annotation>
-				<xs:documentation>The ship has dead-weight less than 50000 tonnes (boolean).</xs:documentation>
+				<xs:documentation>The ship has a deadweight less than 50000 tonnes (boolean).</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="hasBilgeKeel" type="xs:boolean">
@@ -4758,7 +5003,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute ref="ocx:freeboardType">
 			<xs:annotation>
-				<xs:documentation>Enumerated free-board types according to the Rules. Type A ship is one which:— is designed to carry only liquid cargoes in bulk has a high integrity of the exposed deck with only small access openings to cargo compartments, closed by watertight gasket covers of steel or equivalent material has low permeability of loaded cargo compartments. All ships which are not Type A ships shall be considered as Type B ships.						.</xs:documentation>
+				<xs:documentation>Enumerated free-board types according to ICLL 1966, Regulation 27. A Type A ship is one which: is designed to carry only liquid cargoes in bulk; has a high integrity of the exposed deck with only small access openings to cargo compartments, closed by watertight gasketed covers of steel or equivalent material; and has low permeability of loaded cargo compartments. All ships which are not Type A ships shall be considered as Type B ships.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="numberOfDecksAbove" type="xs:int">
@@ -4769,7 +5014,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:complexType name="ShipDesignation_T">
 		<xs:annotation>
-			<xs:documentation>The different types of identification given to the ship in order that it can be categorised by any shipping related organisation. It contains the minimal information which might				be available about the ship.</xs:documentation>
+			<xs:documentation>The different types of identification given to the ship in order that it can be categorised by any shipping related organisation. It contains the minimal information which might be available about the ship.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="shipName" type="xs:string" use="required">
 			<xs:annotation>
@@ -4810,6 +5055,69 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="BracketCatalogue" type="ocx:BracketCatalogue_T">
+		<xs:annotation>
+			<xs:documentation>Catalogue of standard bracket definitions. Introduced in 3.3.0: bracket occurrences reference catalogue entries via CatalogueBracketRef and a Transformation from the 2D catalogue space to 3D model space.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="BracketCatalogue_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of the catalogue of standard bracket definitions.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:DescriptionBase_T">
+				<xs:sequence>
+					<xs:element ref="ocx:CatalogueBracket" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="CatalogueBracket" type="ocx:CatalogueBracket_T">
+		<xs:annotation>
+			<xs:documentation>One standard bracket definition holding the invariant data: parameters and the outer contour in 2D catalogue space (z = 0 plane). Catalogue frame: corner C1 (the bracket Origin) is at (0, 0, 0); side S1 runs along +x, which is the bracket UDirection; the bracket lies in the xy-plane with its normal along +z, so corners and sides are numbered counter-clockwise when viewed from +z. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="CatalogueBracket_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of one standard bracket definition in the bracket catalogue.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:DescriptionBase_T">
+				<xs:sequence>
+					<xs:element ref="ocx:BracketParameters"/>
+					<xs:element ref="ocx:OuterContour">
+						<xs:annotation>
+							<xs:documentation>The bracket outer contour in 2D catalogue space (z = 0 plane).</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute ref="ocx:GUIDRef"/>
+				<xs:attribute name="connectionKind" use="optional">
+					<xs:annotation>
+						<xs:documentation>Classification of the bracket by the kind of objects it connects.</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value="PlatePlate"/>
+							<xs:enumeration value="PlateStiffenerWeb"/>
+							<xs:enumeration value="PlateStiffenerFlange"/>
+							<xs:enumeration value="PlateEdgeReinforcement"/>
+							<xs:enumeration value="StiffenerFlangeStiffenerFlange"/>
+							<xs:enumeration value="StiffenerWebStiffenerWeb"/>
+							<xs:enumeration value="StiffenerEdgeReinforcement"/>
+							<xs:enumeration value="EdgeReinforcementEdgeReinforcement"/>
+							<xs:enumeration value="MultiLimit"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="customerCatalogRefName" type="xs:string" use="optional">
+					<xs:annotation>
+						<xs:documentation>Hook for mapping this catalogue entry to a vendor or project bracket catalogue entry.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -4861,7 +5169,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="ParametricCircle_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  parametric circle in u-v space defined by a diameter.</xs:documentation>
+			<xs:documentation>Type definition of the parametric circle in u-v space defined by a diameter.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:ParametricHole2D_T">
@@ -4911,12 +5219,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				<xs:sequence>
 					<xs:element ref="ocx:MajorDiameter">
 						<xs:annotation>
-							<xs:documentation>The ellipse major diameter. == 2a.</xs:documentation>
+							<xs:documentation>The ellipse major diameter (= 2a).</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:MinorDiameter">
 						<xs:annotation>
-							<xs:documentation>The ellipse minor diameter  ==2b.</xs:documentation>
+							<xs:documentation>The ellipse minor diameter (= 2b).</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -4935,7 +5243,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="RectangularHole_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of  a rectangular hole with corner fillet radii.</xs:documentation>
+			<xs:documentation>Type definition of a rectangular hole with corner fillet radii.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:ParametricHole2D_T">
@@ -4952,7 +5260,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 					</xs:element>
 					<xs:element ref="ocx:FilletRadius" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Corner fillet radius. If not given, the fillet radius is taken as 0.5*Min of (Height,Width), i.e. half of the smallest of the Height or the Width .</xs:documentation>
+							<xs:documentation>Corner fillet radius. If not given, the fillet radius is taken as 0.5*min(Height, Width), i.e. half of the smaller of Height and Width.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -4994,7 +5302,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<!--********** ELEMENTS ***************-->
 	<xs:attribute name="freeboardType" default="A">
 		<xs:annotation>
-			<xs:documentation>For the purposes of free-board computation ships shall be divided into Type A and Type B ships according to the SOLAS Load Line Convention of 1966.</xs:documentation>
+			<xs:documentation>For the purposes of free-board computation, ships shall be divided into Type A and Type B ships according to the International Convention on Load Lines, 1966 (ICLL), Regulation 27.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -5005,7 +5313,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:enumeration>
 				<xs:enumeration value="B">
 					<xs:annotation>
-						<xs:documentation>All ships which do not come within the provisions regarding Type A ships shall be considered as Type B ships.				.</xs:documentation>
+						<xs:documentation>All ships which do not come within the provisions regarding Type A ships shall be considered as Type B ships.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 			</xs:restriction>
@@ -5032,7 +5340,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="MetallicMaterial" type="ocx:MetallicMaterial_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Metallic material types</xs:documentation>
+			<xs:documentation>Metallic material types.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="MetallicMaterial_T">
@@ -5102,7 +5410,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="BarSection_T" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Type definition of the  catalogue of rolled and welded cross-sections recognised by the Society.</xs:documentation>
+			<xs:documentation>Type definition of the catalogue of rolled and welded cross-sections recognised by the Society.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:DescriptionBase_T">
@@ -5130,7 +5438,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:choice>
 				<xs:attribute name="catalogueReference" type="xs:string">
 					<xs:annotation>
-						<xs:documentation>A reference to a standard catalogue such as e.g. British Steel, ANSI etc.</xs:documentation>
+						<xs:documentation>A reference to a standard catalogue such as British Steel, ANSI etc.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 				<xs:attributeGroup ref="ocx:barSectionAttributes"/>
@@ -5150,13 +5458,13 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
 			<xs:element ref="ocx:FlangeWidth">
 				<xs:annotation>
-					<xs:documentation>The overall (total)  flange width  of the bulb Section profile</xs:documentation>
+					<xs:documentation>The overall width of the bulb including the web thickness, i.e. the gross width of the box enclosing the profile.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:BulbAngle"/>
@@ -5175,12 +5483,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U). For a flat bar this equals the bar thickness.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5194,12 +5502,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
@@ -5215,19 +5523,19 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
 			<xs:element ref="ocx:FlangeThickness"/>
 			<xs:element ref="ocx:Overshoot">
 				<xs:annotation>
-					<xs:documentation>Overshoot of the web above the flange. Should be added to the Height to get the total height.</xs:documentation>
+					<xs:documentation>Overshoot of the web above the flange. It is included in the gross Height.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5239,8 +5547,16 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="LBarOF_T">
 		<xs:sequence>
-			<xs:element ref="ocx:Height"/>
-			<xs:element ref="ocx:Width"/>
+			<xs:element ref="ocx:Height">
+				<xs:annotation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element ref="ocx:Width">
+				<xs:annotation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
 			<xs:element ref="ocx:FlangeThickness"/>
 			<xs:element ref="ocx:Overshoot"/>
@@ -5255,12 +5571,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
@@ -5276,12 +5592,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
@@ -5297,12 +5613,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
@@ -5318,12 +5634,12 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Width">
 				<xs:annotation>
-					<xs:documentation>Profile width and web thickness.</xs:documentation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
@@ -5353,7 +5669,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Diameter">
 				<xs:annotation>
-					<xs:documentation>The HalfRoundBar diameter. The HalfRoundBar height is D/2</xs:documentation>
+					<xs:documentation>The HalfRoundBar diameter. The HalfRoundBar height is D/2.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5367,7 +5683,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height, measured along the web.</xs:documentation>
+					<xs:documentation>Gross profile height and width: the side length of the square bar.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5381,7 +5697,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>The profile height.</xs:documentation>
+					<xs:documentation>Gross profile height: the distance between two opposite parallel sides (across flats).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5395,7 +5711,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:sequence>
 			<xs:element ref="ocx:Height">
 				<xs:annotation>
-					<xs:documentation>Profile height and width measured as the distance between two parallel sides.</xs:documentation>
+					<xs:documentation>Gross profile height and width: the distance between two opposite parallel sides (across flats).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
@@ -5422,8 +5738,16 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="RectangularTube_T">
 		<xs:sequence>
-			<xs:element ref="ocx:Height"/>
-			<xs:element ref="ocx:Width"/>
+			<xs:element ref="ocx:Height">
+				<xs:annotation>
+					<xs:documentation>Gross profile height: the height of the box enclosing the profile, measured along the web (local V).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element ref="ocx:Width">
+				<xs:annotation>
+					<xs:documentation>Gross profile width: the width of the box enclosing the profile, measured along the flange (local U).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element ref="ocx:Thickness"/>
 		</xs:sequence>
 	</xs:complexType>
@@ -5494,7 +5818,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="shortID" type="xs:string" use="optional">
 			<xs:annotation>
-				<xs:documentation>Section  short id.</xs:documentation>
+				<xs:documentation>Section short id.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute ref="ocx:manufacture" use="optional"/>
@@ -5519,13 +5843,13 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="newbuildingSocietyName" type="xs:string">
 			<xs:annotation>
-				<xs:documentation>The common name of the class society relevant for operating the ship. Needs only to be specified when @newbuildingSociety = OTHER				.</xs:documentation>
+				<xs:documentation>The common name of the class society relevant for operating the ship. Needs only to be specified when @newbuildingSociety = OTHER.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute ref="ocx:society"/>
 		<xs:attribute name="societyName" type="xs:string">
 			<xs:annotation>
-				<xs:documentation>The common name of the class society relevant for operating the ship. Needs only to be specified when @society = OTHER				.</xs:documentation>
+				<xs:documentation>The common name of the class society relevant for operating the ship. Needs only to be specified when @society = OTHER.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
@@ -5546,11 +5870,11 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:complexType name="ClassParameters_T">
 		<xs:annotation>
-			<xs:documentation>Information that specifies design and intended performance characteristics of the ship in accordance with classification society rules and statutory regulations (see ISO				10303-218, section 4.2.36).</xs:documentation>
+			<xs:documentation>Information that specifies design and intended performance characteristics of the ship in accordance with classification society rules and statutory regulations (see ISO 10303-218, section 4.2.36).</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="blockCoefficientClass" type="xs:double" use="required">
 			<xs:annotation>
-				<xs:documentation>The ratio of the moulded displacement volume to the volume of a block that has its length equal to the length class, its breadth equal to the moulded breadth and its depth equal					to the scantlings draught (see ISO 10303-218, section 4.2.32.1).</xs:documentation>
+				<xs:documentation>The ratio of the moulded displacement volume to the volume of a block that has its length equal to the length class, its breadth equal to the moulded breadth and its depth equal to the scantlings draught (see ISO 10303-218, section 4.2.32.1).</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="designSpeedAhead" type="xs:double">
@@ -5595,7 +5919,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:element name="ShipDesignation" type="ocx:ShipDesignation_T">
 		<xs:annotation>
-			<xs:documentation>The different types of identification given to the ship in order that it can be categorised by any shipping related organisation. It contains the minimal information which might 	be available about the ship.</xs:documentation>
+			<xs:documentation>The different types of identification given to the ship in order that it can be categorised by any shipping related organisation. It contains the minimal information which might be available about the ship.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:simpleType name="classificationSociety">
@@ -5770,7 +6094,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<!-- ========================================================================================  -->
 	<xs:element name="Quantity" abstract="true">
 		<xs:annotation>
-			<xs:documentation>Abstract base class for all types with values carrying a Unit : Q = v * u.</xs:documentation>
+			<xs:documentation>Abstract base class for all types with values carrying a unit: Q = v * u.</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
@@ -5780,7 +6104,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:complexType name="Quantity_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the abstract base class for all types with values carrying a Unit : Q = v * u.</xs:documentation>
+			<xs:documentation>Type definition of the abstract base class for all types with values carrying a unit: Q = v * u.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="numericvalue" type="xs:double" use="required">
 			<xs:annotation>
@@ -5815,7 +6139,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:element>
 	<xs:element name="ClassificationData" type="ocx:ClassData_T">
 		<xs:annotation>
-			<xs:documentation>Information that specifies design and intended performance characteristics of the ship in accordance with classification society rules and statutory regulations (see ISO 	10303-218, section 4.2.36).</xs:documentation>
+			<xs:documentation>Information that specifies design and intended performance characteristics of the ship in accordance with classification society rules and statutory regulations (see ISO 10303-218, section 4.2.36).</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:attribute name="position">
@@ -5863,7 +6187,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="serviceArea" type="xs:string">
 			<xs:annotation>
-				<xs:documentation>The area or route in which the ship operates. NOTE: This may include information about waterway, wave, weather and wind conditions.				.</xs:documentation>
+				<xs:documentation>The area or route in which the ship operates. NOTE: This may include information about waterway, wave, weather and wind conditions.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="serviceFactor" type="xs:double">
@@ -5904,7 +6228,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<!-- ========================================================================================  -->
 	<xs:simpleType name="doubleListType">
 		<xs:annotation>
-			<xs:documentation>Generic list of double simple types separated by  a white space.</xs:documentation>
+			<xs:documentation>Generic list of double simple types separated by a white space.</xs:documentation>
 		</xs:annotation>
 		<xs:list itemType="xs:double"/>
 	</xs:simpleType>
@@ -5920,7 +6244,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	<xs:element name="NetArea" type="ocx:Quantity_T">
 		<xs:annotation>
 			<xs:documentation>The net plate area computed by the sending application. The NetArea is the net area of the plate representing the actual plate contour and cut-outs removing material from the plate:
-NetAra*t*density = DryWeight</xs:documentation>
+NetArea*t*density = DryWeight</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="Area" type="ocx:Quantity_T">
@@ -5970,7 +6294,7 @@ NetAra*t*density = DryWeight</xs:documentation>
 	</xs:element>
 	<xs:element name="WebCutBackAngle" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>Sniped angle of stiffener web.</xs:documentation>
+			<xs:documentation>Snipe angle of stiffener web.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="FlangeNoseHeight" type="ocx:Quantity_T">
@@ -5990,7 +6314,7 @@ NetAra*t*density = DryWeight</xs:documentation>
 	</xs:element>
 	<xs:element name="CopeLength" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The length of the cope.  (The default is CopeLength=CopeRadius)</xs:documentation>
+			<xs:documentation>The length of the cope. (The default is CopeLength=CopeRadius.)</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="UpperRadius" type="ocx:Quantity_T">
@@ -6005,17 +6329,17 @@ NetAra*t*density = DryWeight</xs:documentation>
 	</xs:element>
 	<xs:element name="Tonnage" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>She numerical value resulting from the tonnage calculation (see ISO 10303-215, section 4.2.165.3).</xs:documentation>
+			<xs:documentation>The numerical value resulting from the tonnage calculation (see ISO 10303-215, section 4.2.165.3).</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="Width" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The width of the parent element.</xs:documentation>
+			<xs:documentation>The width of the parent element. For bar sections, the gross dimension of the box enclosing the profile.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="Height" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The height of the parent element.</xs:documentation>
+			<xs:documentation>The height of the parent element. For bar sections, the gross dimension of the box enclosing the profile.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="Thickness" type="ocx:Quantity_T">
@@ -6040,7 +6364,7 @@ NetAra*t*density = DryWeight</xs:documentation>
 	</xs:element>
 	<xs:element name="BulbAngle" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The bulb angle. The opening angle of the bulb taken as the angle between  the upper and lower  bulb straight parts.</xs:documentation>
+			<xs:documentation>The bulb angle. The opening angle of the bulb taken as the angle between the upper and lower bulb straight parts.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="BulbOuterRadius" type="ocx:Quantity_T">
@@ -6145,7 +6469,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="SlammingDraughtFullFP" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The Vessel draught at FP used when calculation design slamming loads (all ballast tanks full), Tf-f.</xs:documentation>
+			<xs:documentation>The Vessel draught at FP used when calculating design slamming loads (all ballast tanks full), Tf-f.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="LengthOfWaterline" type="ocx:Quantity_T">
@@ -6205,7 +6529,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="Positions" type="ocx:Positions_T">
 		<xs:annotation>
-			<xs:documentation>3 3D-Points defining the circum circle.</xs:documentation>
+			<xs:documentation>3 3D-Points defining the circumcircle.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Positions_T">
@@ -6230,7 +6554,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="Offset" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>An offset from a reference plane or surface. A positive offset value is in the direction of the surface normal vector. Give an Offset=0 if there is no offset from the referred  object.</xs:documentation>
+			<xs:documentation>An offset from a reference plane or surface. A positive offset value is in the direction of the surface normal vector. Give an Offset=0 if there is no offset from the referred object.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="FlangeThickness" type="ocx:Quantity_T">
@@ -6285,7 +6609,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="PoissonRatio" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The material Poisson's ration.</xs:documentation>
+			<xs:documentation>The material Poisson's ratio.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="YieldStress" type="ocx:Quantity_T">
@@ -6320,7 +6644,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="FlangeDirection" type="ocx:Vector3D_T">
 		<xs:annotation>
-			<xs:documentation>Direction of the stiffener flange. Not required for symmetrical profiles.</xs:documentation>
+			<xs:documentation>Direction of the stiffener flange. Always required, also for symmetrical profiles, where it determines the web material side.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="Position" type="ocx:Point3D_T">
@@ -6345,7 +6669,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="Overshoot" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The overshoot of the flange beyond the web. Shall be included in the Width..</xs:documentation>
+			<xs:documentation>The overshoot of the flange beyond the web (LBarOF) or of the web above the flange (LBarOW). It is included in the gross Width or Height, respectively.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="UDirection" type="ocx:Vector3D_T">
@@ -6365,7 +6689,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="SectionOuterShape" type="ocx:Contour3D_T">
 		<xs:annotation>
-			<xs:documentation>An optional arbitrary contour  representing the outer section shape. Used to display the section by extrusion of the section shape along the trace line.</xs:documentation>
+			<xs:documentation>An optional arbitrary contour representing the outer section shape. Used to display the section by extrusion of the section shape along the trace line.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="SectionInnerShape" type="ocx:Contour3D_T">
@@ -6398,7 +6722,7 @@ and represents the full load condition. The scantling draught is to be not less 
 		<xs:attribute name="id" type="xs:ID" use="required"/>
 		<xs:attribute name="name" type="xs:string" use="required">
 			<xs:annotation>
-				<xs:documentation>Property  name.</xs:documentation>
+				<xs:documentation>Property name.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="value" type="xs:string" use="required"/>
@@ -6430,12 +6754,12 @@ and represents the full load condition. The scantling draught is to be not less 
 				</xs:enumeration>
 				<xs:enumeration value="Open">
 					<xs:annotation>
-						<xs:documentation>A slot opening of Open type is where the stiffener has no directly welded connection to the penetrating plate on on either side of the web. The connection to the PSM must be ensured by fitting lug plate(s).</xs:documentation>
+						<xs:documentation>A slot opening of Open type is where the stiffener has no directly welded connection to the penetrating plate on either side of the web. The connection to the PSM must be ensured by fitting lug plate(s).</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Direct">
 					<xs:annotation>
-						<xs:documentation>A slot opening of Direct type is where the stiffener has one directly welded connection to the penetrating plate on on either side of the web. An additional lug plate may also be fitted to the stiffener on the opposite side.</xs:documentation>
+						<xs:documentation>A slot opening of Direct type is where the stiffener has one directly welded connection to the penetrating plate on either side of the web. An additional lug plate may also be fitted to the stiffener on the opposite side.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 			</xs:restriction>
@@ -6443,7 +6767,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:attribute>
 	<xs:attribute name="manufacture">
 		<xs:annotation>
-			<xs:documentation>List of bar section manufacturing method.</xs:documentation>
+			<xs:documentation>List of bar section manufacturing methods.</xs:documentation>
 		</xs:annotation>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -6454,7 +6778,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:attribute>
 	<xs:element name="VoluntaryThicknessAddition">
 		<xs:annotation>
-			<xs:documentation>Voluntary thickness addition  is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
+			<xs:documentation>Voluntary thickness addition is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="RenewalThickness" type="ocx:Quantity_T">
@@ -6464,17 +6788,17 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="VoluntaryFlangeThicknessAddition" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>Voluntary stiffener flange thickness addition. Voluntary thickness addition  is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
+			<xs:documentation>Voluntary stiffener flange thickness addition. Voluntary thickness addition is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="VoluntaryWebThicknessAddition" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>Voluntary stiffener web thickness addition. Voluntary thickness addition  is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
+			<xs:documentation>Voluntary stiffener web thickness addition. Voluntary thickness addition is the thickness that is voluntarily added by the owner or builder as extra margin against corrosion wastage, beyond what is required by the applicable rules.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="MinimumBallastDraught" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>is defined as the minimum design normal ballast draught amidships (measured in meters). At this draught, the strength requirements for the ship's structure are met. It represents the minimum draught of any ballast condition in the loading manual, and covers both departure and arrival conditions.</xs:documentation>
+			<xs:documentation>The minimum ballast draught amidships, in m: the lowest draught in any ballast condition in the loading manual, including both departure and arrival conditions.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="MouldedCenterOfGravity" type="ocx:Point3D_T">
@@ -6489,7 +6813,7 @@ and represents the full load condition. The scantling draught is to be not less 
 	</xs:element>
 	<xs:element name="PhysicalDryWeight" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation> The physical volumetric dry weight  of the structure part</xs:documentation>
+			<xs:documentation> The physical volumetric dry weight of the structure part</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="PhysicalCenterOfGravity" type="ocx:Point3D_T">
@@ -6590,17 +6914,17 @@ and represents the full load condition. The scantling draught is to be not less 
 			<xs:restriction base="xs:string">
 				<xs:enumeration value="X-plane">
 					<xs:annotation>
-						<xs:documentation>The stiffener is mounted with the WebDirection normal to the the global YZ-Plane. The Inclination WebDirection determines if the stiffener is monted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
+						<xs:documentation>The stiffener is mounted with the WebDirection normal to the global YZ-Plane. The Inclination WebDirection determines if the stiffener is mounted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Y-plane">
 					<xs:annotation>
-						<xs:documentation>The stiffener is mounted with the WebDirection normal to the the global XZ-Plane.  The Inclination WebDirection determines if the stiffener is monted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
+						<xs:documentation>The stiffener is mounted with the WebDirection normal to the global XZ-Plane. The Inclination WebDirection determines if the stiffener is mounted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Z-plane">
 					<xs:annotation>
-						<xs:documentation>The stiffener is mounted with the WebDirection normal to the the global XY-Plane.  The Inclination WebDirection determines if the stiffener is monted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
+						<xs:documentation>The stiffener is mounted with the WebDirection normal to the global XY-Plane. The Inclination WebDirection determines if the stiffener is mounted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Inclined">
@@ -6610,12 +6934,12 @@ and represents the full load condition. The scantling draught is to be not less 
 				</xs:enumeration>
 				<xs:enumeration value="Twisted">
 					<xs:annotation>
-						<xs:documentation>The stiffener is mounted with the WebDirection “Twisted” along the Traceline. The Inclinations give the twist orientation vector along the length of the stiffener. It is assumed that the twist varies linearly along the length of the stiffener's trace-line between inclinations.</xs:documentation>
+						<xs:documentation>The stiffener is mounted with the WebDirection “Twisted” along the trace line. The Inclinations give the twist orientation vector along the length of the stiffener. It is assumed that the twist varies linearly along the length of the stiffener's trace-line between inclinations.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="Normal">
 					<xs:annotation>
-						<xs:documentation>The stiffener is mounted with the WebDirection normal to the mounting plane. The Inclination WebDirection determines if the stiffener is monted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
+						<xs:documentation>The stiffener is mounted with the WebDirection normal to the mounting plane. The Inclination WebDirection determines if the stiffener is mounted in the positive or negative direction. The Inclination FlangeDirection gives the flange orientation and the web material side.</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 			</xs:restriction>

@@ -1400,7 +1400,7 @@
 					<xs:element ref="ocx:SplitBy" minOccurs="0"/>
 					<xs:element ref="ocx:CutBy" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>A structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves. Cut-out on panels will cut material on all the panel plates touched by the cut-out shape. Apply cutBy either on Panel or on Plate level, but not on both.</xs:documentation>
+							<xs:documentation>A structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves. Cut-out on panels will cut material on all the panel plates touched by the cut-out shape. A given cut-out shall be defined either on the Panel or on the Plate, not on both.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -1445,7 +1445,7 @@
 					<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
 					<xs:element ref="ocx:PlateCutBy" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>A structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves. Cut-outs on plate will only remove material of the parent plate, no other parts. Apply cutBy either on Panel or on Plate level, but not on both.</xs:documentation>
+							<xs:documentation>A structural concept defining a cut-out in a surface defined by a parametric hole or a set of generic trim curves. Cut-outs on plate will only remove material of the parent plate, no other parts. A given cut-out shall be defined either on the Panel or on the Plate, not on both.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element ref="ocx:PointOnSurface" minOccurs="0"/>
@@ -1456,7 +1456,7 @@
 	</xs:complexType>
 	<xs:element name="Bracket" type="ocx:Bracket_T">
 		<xs:annotation>
-			<xs:documentation>Structural concept of brackets used in shipbuilding.</xs:documentation>
+			<xs:documentation>Structural concept of brackets used in shipbuilding. The bracket MassProperties (weight and centre of gravity) include any bracket stiffeners (StiffenedBy) and the flange or edge reinforcement, if present.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Bracket_T">
@@ -6294,7 +6294,7 @@ NetArea*t*density = DryWeight</xs:documentation>
 	</xs:element>
 	<xs:element name="WebCutBackAngle" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>Snipe angle of stiffener web.</xs:documentation>
+			<xs:documentation>Snipe angle of stiffener web, measured between the web cut-back line and the stiffener longitudinal direction (the trace-line), as on 2D drawings. A square cut corresponds to 90 degrees.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="FlangeNoseHeight" type="ocx:Quantity_T">

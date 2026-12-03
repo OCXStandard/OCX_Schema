@@ -282,10 +282,23 @@
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:CatalogueRef_T">
-				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Material"/>
+				<xs:attribute name="refType" type="ocx:MaterialRefType_T" form="qualified" use="required"/>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:simpleType name="MaterialRefType_T">
+		<xs:annotation>
+			<xs:documentation>The allowed refType values of a material reference.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:QName">
+			<xs:enumeration value="ocx:MetallicMaterial"/>
+			<xs:enumeration value="ocx:Material">
+				<xs:annotation>
+					<xs:documentation>DEPRECATED since 3.3.0, use ocx:MetallicMaterial. Will be removed in 4.0.0.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:element name="SectionRef" substitutionGroup="ocx:CatalogueRef">
 		<xs:annotation>
 			<xs:documentation>A reference to the parent's cross-section.</xs:documentation>
@@ -380,7 +393,7 @@
 					<xs:element ref="ocx:RenewalThickness" minOccurs="0"/>
 					<xs:element ref="ocx:VoluntaryThicknessAddition" minOccurs="0"/>
 				</xs:sequence>
-				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Material"/>
+				<xs:attribute name="refType" type="ocx:MaterialRefType_T" form="qualified" use="required"/>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -877,7 +890,12 @@
 				</xs:enumeration>
 				<xs:enumeration value="ocx:Material">
 					<xs:annotation>
-						<xs:documentation>A reference to a catalogue material.</xs:documentation>
+						<xs:documentation>A reference to a catalogue material. DEPRECATED since 3.3.0, use ocx:MetallicMaterial. Will be removed in 4.0.0.</xs:documentation>
+					</xs:annotation>
+				</xs:enumeration>
+				<xs:enumeration value="ocx:MetallicMaterial">
+					<xs:annotation>
+						<xs:documentation>A reference to a catalogue metallic material (Steel or Aluminium).</xs:documentation>
 					</xs:annotation>
 				</xs:enumeration>
 				<xs:enumeration value="ocx:BarSection">

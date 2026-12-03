@@ -5506,11 +5506,18 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:WebThickness"/>
-			<xs:element ref="ocx:FlangeWidth">
-				<xs:annotation>
-					<xs:documentation>The overall width of the bulb including the web thickness, i.e. the gross width of the box enclosing the profile.</xs:documentation>
-				</xs:annotation>
-			</xs:element>
+			<xs:choice>
+				<xs:element ref="ocx:Width">
+					<xs:annotation>
+						<xs:documentation>The overall width of the bulb including the web thickness, i.e. the gross width of the box enclosing the profile.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element ref="ocx:FlangeWidth">
+					<xs:annotation>
+						<xs:documentation>DEPRECATED since 3.3.0, use Width (same meaning). Will be removed in 4.0.0.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
 			<xs:element ref="ocx:BulbAngle"/>
 			<xs:element ref="ocx:BulbOuterRadius"/>
 			<xs:element ref="ocx:BulbInnerRadius" minOccurs="0"/>
@@ -6876,10 +6883,27 @@ and represents the full load condition. The scantling draught is to be not less 
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:ParametricHole2D_T">
-				<xs:sequence>
-					<xs:element ref="ocx:MajorDiameter"/>
-					<xs:element ref="ocx:MinorDiameter"/>
-				</xs:sequence>
+				<xs:choice>
+					<xs:sequence>
+						<xs:element ref="ocx:Height">
+							<xs:annotation>
+								<xs:documentation>The height of the ellipse (extent along the hole local v axis).</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element ref="ocx:Width">
+							<xs:annotation>
+								<xs:documentation>The width of the ellipse (extent along the hole local u axis).</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+					<xs:sequence>
+						<xs:annotation>
+							<xs:documentation>DEPRECATED since 3.3.0, use Height and Width. MajorDiameter corresponds to Width and MinorDiameter to Height. Will be removed in 4.0.0.</xs:documentation>
+						</xs:annotation>
+						<xs:element ref="ocx:MajorDiameter"/>
+						<xs:element ref="ocx:MinorDiameter"/>
+					</xs:sequence>
+				</xs:choice>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>

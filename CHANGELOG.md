@@ -45,6 +45,8 @@ Backward compatible with 3.2.0, apart from the namespace (``V330``).
 * [Plane3D can use both FaceBoundaryCurve and LimitedBy #264](https://github.com/OCXStandard/OCX_Schema/issues/264): ``Plane3D/LimitedBy``; use ``FaceBoundaryCurve``.
 * [ocx:EndCut / Boolean Sniped #26](https://github.com/OCXStandard/OCX_Schema/issues/26): ``EndCut/@sniped``; the EndCut parameters define the snipe.
 * [Redundancy of SlotContour and Hole2DContour #176](https://github.com/OCXStandard/OCX_Schema/issues/176): ``SlotContour``; use ``Hole2DContour``.
+* [Change minor major diameter on Ellipse to Height/Width parameters #266](https://github.com/OCXStandard/OCX_Schema/issues/266): ``Ellipse`` accepts ``Height`` and ``Width``; ``MajorDiameter``/``MinorDiameter`` are deprecated (Major = Width, Minor = Height).
+* [Bulbflat has mis-named Parameter #255](https://github.com/OCXStandard/OCX_Schema/issues/255): ``BulbFlat`` accepts ``Width``; ``FlangeWidth`` is deprecated (same meaning).
 
 ## [3.2.0] - 2026.08.12
 

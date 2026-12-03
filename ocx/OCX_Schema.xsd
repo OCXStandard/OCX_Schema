@@ -700,11 +700,11 @@
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
-				<xs:extension base="ocx:LugPlaterRef_T"/>
+				<xs:extension base="ocx:LugPlateRef_T"/>
 			</xs:complexContent>
 		</xs:complexType>
 	</xs:element>
-	<xs:complexType name="LugPlaterRef_T">
+	<xs:complexType name="LugPlateRef_T">
 		<xs:annotation>
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>

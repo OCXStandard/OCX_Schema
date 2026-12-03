@@ -28,6 +28,7 @@ Backward compatible with 3.2.0, apart from the namespace (``V330``).
 * [PhysicalSpace Cell Boundary fixed to Panel #275](https://github.com/OCXStandard/OCX_Schema/issues/275): ``CellBoundary`` accepts ``ocx:Panel``, ``ocx:Plate``, ``ocx:Stiffener``, ``ocx:EdgeReinforcement`` or ``ocx:Pillar``.
 * [Fix PlateMaterial refType #261](https://github.com/OCXStandard/OCX_Schema/issues/261): ``MaterialRef`` and ``PlateMaterial`` accept ``ocx:MetallicMaterial``; ``ocx:Material`` is deprecated.
 * [Typo in LugPlaterRef_T #262](https://github.com/OCXStandard/OCX_Schema/issues/262): type renamed to ``LugPlateRef_T`` (affects code bindings only; instances unchanged).
+* [Add ComplexType for References with GUIDRef #240](https://github.com/OCXStandard/OCX_Schema/issues/240): the optional ``GUIDRef`` attribute is declared once on ``ReferenceBase_T``, so all references share it. ``GUIDRef`` is no longer XSD-required on ``GridRef``, ``SeamRef``, ``PanelRef``, ``StiffenerRef``, ``StructureRef`` and ``VesselRef`` (best practice: always give it).
 
 ### Changed
 * Misspelled cargo enumeration values corrected: ``hydrochloric acid`` and ``ethyl chloride`` added; the misspelled ``hydrochloride acid`` and ``ethyl chlorine`` are retained as deprecated values and will be removed in 4.0.0.

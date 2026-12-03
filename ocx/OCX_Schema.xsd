@@ -2024,7 +2024,7 @@
 				</xs:attribute>
 				<xs:attribute name="sniped" type="xs:boolean" use="optional" default="false">
 					<xs:annotation>
-						<xs:documentation>The stiffener is sniped.</xs:documentation>
+						<xs:documentation>The stiffener is sniped. DEPRECATED since 3.3.0: the presence of the EndCut parameters defines the snipe. Will be removed in 4.0.0.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -2199,7 +2199,7 @@
 	</xs:element>
 	<xs:element name="SlotContour" type="ocx:Hole2DContour_T">
 		<xs:annotation>
-			<xs:documentation>An optional contour for the detailed slot shape given as a reference to a catalogue shape with a transformation.</xs:documentation>
+			<xs:documentation>An optional contour for the detailed slot shape given as a reference to a catalogue shape with a transformation. DEPRECATED since 3.3.0, use Hole2DContour. Will be removed in 4.0.0.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="MassProperties" type="ocx:MassProperties_T">
@@ -3637,7 +3637,11 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 							<xs:documentation>Optional local U direction of the plane.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element ref="ocx:LimitedBy" minOccurs="0"/>
+					<xs:element ref="ocx:LimitedBy" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>DEPRECATED since 3.3.0: limit surfaces with FaceBoundaryCurve, as for the other surfaces. Will be removed in 4.0.0.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -4100,7 +4104,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		</xs:attribute>
 		<xs:attribute name="isRational" type="xs:boolean" use="optional" default="false">
 			<xs:annotation>
-				<xs:documentation>The default is non-rational basis functions (isRational=false). Rational refers to the underlying mathematical representation. This property allows NURBS to represent exact conics (such as parabolic curves, circles, and ellipses) in addition to free-form curves. To define conic curve types set isRational=true.</xs:documentation>
+				<xs:documentation>The default is non-rational basis functions (isRational=false). Rational refers to the underlying mathematical representation. This property allows NURBS to represent exact conics (such as parabolic curves, circles, and ellipses) in addition to free-form curves. To define conic curve types set isRational=true. DEPRECATED since 3.3.0: the NURBS is rational when weights are given. Will be removed in 4.0.0.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:attributeGroup>
@@ -5247,7 +5251,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="SuperElliptical" type="ocx:SuperElliptical_T" substitutionGroup="ocx:ParametricHole2D">
 		<xs:annotation>
-			<xs:documentation>A super-elliptical hole. It can also describe a true ellipse.</xs:documentation>
+			<xs:documentation>A super-elliptical hole. It can also describe a true ellipse. DEPRECATED since 3.3.0, use Ellipse or a general hole contour. Will be removed in 4.0.0.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="SuperElliptical_T">

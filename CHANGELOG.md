@@ -39,6 +39,13 @@ Backward compatible with 3.2.0, apart from the namespace (``V330``).
 * Bracket catalogue frame defined: corner C1 (bracket ``Origin``) at (0, 0, 0), side S1 along +x (``UDirection``), bracket normal +z. The occurrence ``Transformation`` places C1 at its ``Origin`` and maps +x to ``PrimaryAxis`` and +y to ``SecondaryAxis``.
 * Bracket lap distance added per side: ``SupportLimit_T/LapDistance``, the overlap width between bracket and connected object, measured in the bracket plane perpendicular to the side.
 
+### Deprecated (to be removed in 4.0.0)
+* [Remove SuperElliptical parametric opening #267](https://github.com/OCXStandard/OCX_Schema/issues/267): ``SuperElliptical``; use ``Ellipse``.
+* [Remove isRational on the NURBS #265](https://github.com/OCXStandard/OCX_Schema/issues/265): ``isRational``; a NURBS is rational when weights are given.
+* [Plane3D can use both FaceBoundaryCurve and LimitedBy #264](https://github.com/OCXStandard/OCX_Schema/issues/264): ``Plane3D/LimitedBy``; use ``FaceBoundaryCurve``.
+* [ocx:EndCut / Boolean Sniped #26](https://github.com/OCXStandard/OCX_Schema/issues/26): ``EndCut/@sniped``; the EndCut parameters define the snipe.
+* [Redundancy of SlotContour and Hole2DContour #176](https://github.com/OCXStandard/OCX_Schema/issues/176): ``SlotContour``; use ``Hole2DContour``.
+
 ## [3.2.0] - 2026.08.12
 
 Bump to 3.2.0 and publish release version.

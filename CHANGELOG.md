@@ -14,6 +14,40 @@ and this project adheres to the Python [PEP 440 versioning recommendations](http
 * ``Security`` in case of vulnerabilities.
 
 
+## [Unreleased] - 3.3.0
+
+Backward compatible with 3.2.0, apart from the namespace (``V330``).
+
+### Documentation
+* [CutBy's description #279](https://github.com/OCXStandard/OCX_Schema/issues/279): a given cut-out is defined either on the Panel or on the Plate, not on both.
+* [Bracket moulded weight and CoG #276](https://github.com/OCXStandard/OCX_Schema/issues/276): bracket MassProperties include bracket stiffeners and edge reinforcement.
+* [EndCut parameter definition #273](https://github.com/OCXStandard/OCX_Schema/issues/273): ``WebCutBackAngle`` is measured from the stiffener longitudinal direction (2023 agreement).
+
+### Changed (backward compatible)
+* [UnboundedSurfaceRef and SurfaceCollection #278](https://github.com/OCXStandard/OCX_Schema/issues/278): added ``ocx:SurfaceCollection`` to ``refType``; ``UnboundedSurfaceRef`` accepts ``ocx:Surface`` or ``ocx:SurfaceCollection``.
+* [PhysicalSpace Cell Boundary fixed to Panel #275](https://github.com/OCXStandard/OCX_Schema/issues/275): ``CellBoundary`` accepts ``ocx:Panel``, ``ocx:Plate``, ``ocx:Stiffener``, ``ocx:EdgeReinforcement`` or ``ocx:Pillar``.
+* [Fix PlateMaterial refType #261](https://github.com/OCXStandard/OCX_Schema/issues/261): ``MaterialRef`` and ``PlateMaterial`` accept ``ocx:MetallicMaterial``; ``ocx:Material`` is deprecated.
+* [Typo in LugPlaterRef_T #262](https://github.com/OCXStandard/OCX_Schema/issues/262): type renamed to ``LugPlateRef_T`` (affects code bindings only; instances unchanged).
+* [Add ComplexType for References with GUIDRef #240](https://github.com/OCXStandard/OCX_Schema/issues/240): the optional ``GUIDRef`` attribute is declared once on ``ReferenceBase_T``, so all references share it. ``GUIDRef`` is no longer XSD-required on ``GridRef``, ``SeamRef``, ``PanelRef``, ``StiffenerRef``, ``StructureRef`` and ``VesselRef`` (best practice: always give it).
+
+### Changed
+* Misspelled cargo enumeration values corrected: ``hydrochloric acid`` and ``ethyl chloride`` added; the misspelled ``hydrochloride acid`` and ``ethyl chlorine`` are retained as deprecated values and will be removed in 4.0.0.
+* Bracket topology (Bracket Topology Workshop, October 2026): ``Support1Limit``..``Support5Limit`` now denote bracket sides S1..S5. Corners C1..Cn and sides S1..Sn are numbered counter-clockwise about the bracket normal, starting at C1 = bracket ``Origin``. Every side is listed, using ``FreeEdgeCurve3D`` for free edges, so ``Support1Limit``..``Support3Limit`` are mandatory.
+* Bracket copes are placed by corner. ``BracketParameters`` now holds ``BracketCope`` (0..5, one per corner, with a required ``corner`` attribute 1..5); the 3.2.0 single ``FeatureCope`` is retained as a deprecated alternative. The cope's local u axis runs along side Sk and v along side Sk-1, both pointing away from corner Ck; ``CopeLength`` and ``CopeHeight`` are measured from Ck to the centre of the cope radius.
+* ``FeatureCope_T`` is unchanged from 3.2.0. ``EndCut_T`` ``FeatureCope`` cardinality raised from 0..1 to 0..n (Bracket Topology Workshop, October 2026).
+* Bracket supports (``SupportLimit_T``) are restricted to structural objects: ``PanelRef``, ``PlateRef``, ``StiffenerRef``, ``EdgeReinforcementRef``, ``PillarRef``, ``BracketRef``, or ``FreeEdgeCurve3D`` for a free edge. Grid, Surface, Seam and EdgeCurve references are no longer allowed.
+* Bracket catalogue frame defined: corner C1 (bracket ``Origin``) at (0, 0, 0), side S1 along +x (``UDirection``), bracket normal +z. The occurrence ``Transformation`` places C1 at its ``Origin`` and maps +x to ``PrimaryAxis`` and +y to ``SecondaryAxis``.
+* Bracket lap distance added per side: ``SupportLimit_T/LapDistance``, the overlap width between bracket and connected object, measured in the bracket plane perpendicular to the side.
+
+### Deprecated (to be removed in 4.0.0)
+* [Remove SuperElliptical parametric opening #267](https://github.com/OCXStandard/OCX_Schema/issues/267): ``SuperElliptical``; use ``Ellipse``.
+* [Remove isRational on the NURBS #265](https://github.com/OCXStandard/OCX_Schema/issues/265): ``isRational``; a NURBS is rational when weights are given.
+* [Plane3D can use both FaceBoundaryCurve and LimitedBy #264](https://github.com/OCXStandard/OCX_Schema/issues/264): ``Plane3D/LimitedBy``; use ``FaceBoundaryCurve``.
+* [ocx:EndCut / Boolean Sniped #26](https://github.com/OCXStandard/OCX_Schema/issues/26): ``EndCut/@sniped``; the EndCut parameters define the snipe.
+* [Redundancy of SlotContour and Hole2DContour #176](https://github.com/OCXStandard/OCX_Schema/issues/176): ``SlotContour``; use ``Hole2DContour``.
+* [Change minor major diameter on Ellipse to Height/Width parameters #266](https://github.com/OCXStandard/OCX_Schema/issues/266): ``Ellipse`` accepts ``Height`` and ``Width``; ``MajorDiameter``/``MinorDiameter`` are deprecated (Major = Width, Minor = Height).
+* [Bulbflat has mis-named Parameter #255](https://github.com/OCXStandard/OCX_Schema/issues/255): ``BulbFlat`` accepts ``Width``; ``FlangeWidth`` is deprecated (same meaning).
+
 ## [3.2.0] - 2026.08.12
 
 Bump to 3.2.0 and publish release version.

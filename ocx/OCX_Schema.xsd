@@ -343,7 +343,7 @@
 	</xs:complexType>
 	<xs:element name="HoleContourRef" type="ocx:HoleContourRef_T" substitutionGroup="ocx:StructureRef">
 		<xs:annotation>
-			<xs:documentation>A reference to a catalogue 2D hole contour</xs:documentation>
+			<xs:documentation>A reference to a catalogue 2D hole contour. GUIDRef is required, so the referenced Hole2DContour must carry a GUIDRef.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="HoleContourRef_T">
@@ -1692,7 +1692,7 @@
 	</xs:complexType>
 	<xs:element name="Hole2DContour" type="ocx:Hole2DContour_T">
 		<xs:annotation>
-			<xs:documentation>An instantiated hole defined by a reference to a hole-shape and a transformation.</xs:documentation>
+			<xs:documentation>An instantiated hole defined by a reference to a hole-shape and a transformation. Best practice: give a GUIDRef if the contour is referenced by a HoleContourRef, where GUIDRef is required.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="Hole2DContour_T">

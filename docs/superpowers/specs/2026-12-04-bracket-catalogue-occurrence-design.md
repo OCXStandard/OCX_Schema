@@ -84,33 +84,41 @@ The `Bracket_T` documentation states this.
 ### 3. Catalogue parameters without flange
 
 New type `CatalogueBracketParameters_T` holding the current `BracketParameters_T`
-content **except** `FlangeEdgeReinforcement`: `ArmLengthU`, `ArmLengthV`,
-`UDirection`, `VDirection`, `Origin`, `Unose?`, `Vnose?`, `FreeEdgeRadius?`,
-`choice(FeatureCope | BracketCope{1..5})?`.
+content **except** the edge reinforcement data:
+
+- elements: `ArmLengthU`, `ArmLengthV`, `UDirection`, `VDirection`, `Origin`,
+  `Unose?`, `Vnose?`, `FreeEdgeRadius?`, `choice(FeatureCope | BracketCope{1..5})?`;
+- attributes: `numberOfSupports?`, `bracketShape?`.
 
 `BracketParameters_T` becomes an extension of `CatalogueBracketParameters_T`
-adding `FlangeEdgeReinforcement` (optional). Since `FlangeEdgeReinforcement` is
-the last element today, the Mode 1 content model and element order are
-unchanged.
+adding the edge reinforcement data: element `FlangeEdgeReinforcement?` and
+attributes `hasEdgeReinforcement` (required) and `reinforcementType?`. Since
+`FlangeEdgeReinforcement` is the last element today and attribute order is not
+significant, the Mode 1 content model is unchanged.
 
 New global element `CatalogueBracketParameters` of type
 `CatalogueBracketParameters_T`, with the same `BracketCope/@corner` unique
-constraint as `BracketParameters`. `CatalogueBracket_T` uses
-`CatalogueBracketParameters` instead of `BracketParameters`, so a flange in a
-catalogue entry fails schema validation.
+constraint as `BracketParameters` (constraint name
+`CatalogueBracketCopeCornerUnique`). `CatalogueBracket_T` uses
+`CatalogueBracketParameters` instead of `BracketParameters`, so a flange or
+any reinforcement attribute in a catalogue entry fails schema validation.
+
+Catalogue brackets are planar and unreinforced. Any reinforced bracket (flange,
+faceplate, buckling stiffener, `EdgeReinforcement`) is directly instantiated
+with Mode 1.
 
 Documentation of `CatalogueBracket_T` states that, in catalogue space,
 `UDirection` = (1, 0, 0), `VDirection` = (0, 1, 0) and `Origin` = (0, 0, 0) by
 convention; placement in the model is given solely by the occurrence's
 `Transformation`. It also states that catalogue brackets are planar and
-unflanged.
+unreinforced.
 
 ### 4. Changelog
 
-Add entries to `CHANGELOG.md` / `PRERELEASE_CHANGELOG.md` under 3.3.0
-describing the Mode 2 changes, the new `BracketSupports` group and the new
-`CatalogueBracketParameters` element/type. Regenerate
-databindings only if the repository release process requires it for this change.
+Add entries to `CHANGELOG.md` (``[Unreleased] - 3.3.0``; `PRERELEASE_CHANGELOG.md`
+is historic and not touched) describing the Mode 2 changes, the new
+`BracketSupports` group and the new `CatalogueBracketParameters` element/type.
+Databindings are generated at release, so none are regenerated here.
 
 ## Compatibility
 
@@ -128,5 +136,6 @@ Compile the schema offline with `xmlschema` (UnitsML mapped to
 - invalid: Mode 2 with fewer than 3 supports;
 - invalid: Mode 2 with `UnboundedGeometry`;
 - invalid: `CatalogueBracket` with `FlangeEdgeReinforcement`;
+- invalid: `CatalogueBracket` with `hasEdgeReinforcement`;
 - valid: Mode 1 bracket with `FlangeEdgeReinforcement` (regression);
 - valid: existing Mode 1 bracket with `LimitedBy` (regression).

@@ -126,3 +126,21 @@ def errors(schema, doc):
 )
 def test_mode1_bracket_is_valid(schema, topology):
     assert errors(schema, mode1(topology)) == []
+
+
+def test_mode2_bracket_is_valid(schema):
+    assert errors(schema, mode2()) == []
+
+
+@pytest.mark.parametrize(
+    "doc",
+    [
+        pytest.param(mode2(contour=""), id="missing-outer-contour"),
+        pytest.param(mode2(topology=""), id="missing-supports"),
+        pytest.param(mode2(topology=supports(2)), id="two-supports"),
+        pytest.param(mode2(topology=LIMITED_BY), id="limited-by"),
+        pytest.param(mode2(unbounded=UNBOUNDED), id="unbounded-geometry"),
+    ],
+)
+def test_mode2_bracket_is_invalid(schema, doc):
+    assert errors(schema, doc) != []

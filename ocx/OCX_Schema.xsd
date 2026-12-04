@@ -1520,7 +1520,7 @@
 				<xs:choice>
 					<xs:sequence>
 						<xs:annotation>
-							<xs:documentation>Mode 1: inline bracket definition.</xs:documentation>
+							<xs:documentation>Mode 1: inline (directly instantiated) bracket definition. Required for brackets that are not planar, unreinforced catalogue brackets, e.g. flanged brackets (FlangeEdgeReinforcement), brackets with a faceplate or buckling stiffener (EdgeReinforcement), or non-planar brackets (UnboundedGeometry).</xs:documentation>
 						</xs:annotation>
 						<xs:element ref="ocx:BracketParameters"/>
 						<xs:element ref="ocx:PlateMaterial"/>
@@ -1534,14 +1534,18 @@
 					</xs:sequence>
 					<xs:sequence>
 						<xs:annotation>
-							<xs:documentation>Mode 2: occurrence of a catalogue bracket, introduced in 3.3.0. The Transformation maps the 2D catalogue space (z = 0) into 3D model space: its Origin is the position of corner C1 in the model, its PrimaryAxis is the model direction of catalogue +x (UDirection), and its SecondaryAxis is the model direction of catalogue +y; the bracket normal is PrimaryAxis x SecondaryAxis. The occurrence carries the variable data; the catalogue entry carries the invariant shape and parameters.</xs:documentation>
+							<xs:documentation>Mode 2: occurrence of a catalogue bracket, introduced in 3.3.0. The Transformation maps the 2D catalogue space (z = 0) into 3D model space: its Origin is the position of corner C1 in the model, its PrimaryAxis is the model direction of catalogue +x (UDirection), and its SecondaryAxis is the model direction of catalogue +y; the bracket normal is PrimaryAxis x SecondaryAxis. A catalogue bracket is planar and unreinforced: its surface is the plane through the Transformation Origin with normal PrimaryAxis x SecondaryAxis, bounded by the OuterContour. The catalogue entry carries the invariant parameters and the nominal 2D contour; the occurrence carries the placement, the final 3D OuterContour, the ordered supports, the material and the instance features (cut-outs, inner contours, stiffeners).</xs:documentation>
 						</xs:annotation>
 						<xs:element ref="ocx:CatalogueBracketRef"/>
 						<xs:element ref="ocx:Transformation"/>
 						<xs:element ref="ocx:PlateMaterial"/>
 						<xs:element ref="ocx:Offset" minOccurs="0"/>
-						<xs:element ref="ocx:UnboundedGeometry" minOccurs="0"/>
-						<xs:group ref="ocx:BracketTopology" minOccurs="0"/>
+						<xs:element ref="ocx:OuterContour">
+							<xs:annotation>
+								<xs:documentation>The final (trimmed) bracket contour in 3D model space. It lies in the bracket plane defined by the Transformation.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:group ref="ocx:BracketSupports"/>
 						<xs:element ref="ocx:CutBy" minOccurs="0"/>
 						<xs:element ref="ocx:InnerContour" minOccurs="0" maxOccurs="unbounded"/>
 						<xs:element ref="ocx:StiffenedBy" minOccurs="0"/>

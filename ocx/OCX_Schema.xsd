@@ -1926,9 +1926,9 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CatalogueBracketParameters" type="ocx:CatalogueBracketParameters_T">
+	<xs:element name="CatalogueBracketParameters" type="ocx:CatalogueBracketParameters_T" block="extension">
 		<xs:annotation>
-			<xs:documentation>Parameters of a catalogue bracket: the bracket parameters without edge reinforcement data. In catalogue space UDirection = (1, 0, 0), VDirection = (0, 1, 0) and Origin = (0, 0, 0) by convention. Introduced in 3.3.0.</xs:documentation>
+			<xs:documentation>Parameters of a catalogue bracket: the bracket parameters without edge reinforcement data. In catalogue space UDirection = (1, 0, 0), VDirection = (0, 1, 0) and Origin = (0, 0, 0) by convention. Substitution by an extended type (e.g. xsi:type="ocx:BracketParameters_T") is blocked, so catalogue brackets cannot carry edge reinforcement. Introduced in 3.3.0.</xs:documentation>
 		</xs:annotation>
 		<xs:unique name="CatalogueBracketCopeCornerUnique">
 			<xs:selector xpath="ocx:BracketCope"/>

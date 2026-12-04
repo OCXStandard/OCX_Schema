@@ -176,6 +176,14 @@ def test_catalogue_bracket_is_valid(schema, params):
             ),
             id="bracket-parameters",
         ),
+        pytest.param(
+            catalogue_bracket(
+                PARAMS + FLANGE,
+                params_attrs=' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+                ' xsi:type="ocx:BracketParameters_T" ocx:hasEdgeReinforcement="true"',
+            ),
+            id="xsi-type-bracket-parameters",
+        ),
     ],
 )
 def test_catalogue_bracket_is_invalid(schema, doc):

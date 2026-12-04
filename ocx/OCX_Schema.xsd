@@ -256,9 +256,19 @@
 		</xs:attribute>
 		<xs:attribute ref="ocx:GUIDRef">
 			<xs:annotation>
-				<xs:documentation>The GUID of the referenced entity, if the entity carries a GUID. Best practice: always given for references to Panel, Stiffener, Seam, ReferencePlane (grid), Structure and Vessel.</xs:documentation>
+				<xs:documentation>The GUID of the referenced entity, if the entity carries a GUID. Required on references derived from GUIDReferenceBase_T or GUIDBoundedRef_T.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="GUIDReferenceBase_T" abstract="true">
+		<xs:annotation>
+			<xs:documentation>Abstract base type for references with a mandatory GUIDRef. Restricts ReferenceBase_T by making GUIDRef required.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:restriction base="ocx:ReferenceBase_T">
+				<xs:attribute ref="ocx:GUIDRef" use="required"/>
+			</xs:restriction>
+		</xs:complexContent>
 	</xs:complexType>
 	<!-- References to Catalogue items-->
 	<xs:element name="CatalogueRef" type="ocx:CatalogueRef_T" abstract="true" substitutionGroup="ocx:ReferenceBase">
@@ -421,6 +431,21 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:complexType name="GUIDBoundedRef_T" abstract="true">
+		<xs:annotation>
+			<xs:documentation>Abstract base type for bounded references with a mandatory GUIDRef. Restricts BoundedRef_T by making GUIDRef required.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:restriction base="ocx:BoundedRef_T">
+				<xs:sequence>
+					<xs:element ref="ocx:ContourBounds"/>
+					<xs:element ref="ocx:Offset"/>
+					<xs:element ref="ocx:OffsetDirection"/>
+				</xs:sequence>
+				<xs:attribute ref="ocx:GUIDRef" use="required"/>
+			</xs:restriction>
+		</xs:complexContent>
+	</xs:complexType>
 	<xs:element name="GridRef" substitutionGroup="ocx:BoundedRef">
 		<xs:annotation>
 			<xs:documentation>An element that makes a reference to a grid definition. An offset along the grid reference normal vector can be given.</xs:documentation>
@@ -436,7 +461,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:BoundedRef_T">
+			<xs:extension base="ocx:GUIDBoundedRef_T">
 				<xs:sequence>
 					<xs:element ref="ocx:Offset" minOccurs="0"/>
 				</xs:sequence>
@@ -539,7 +564,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:BoundedRef_T">
+			<xs:extension base="ocx:GUIDBoundedRef_T">
 				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Seam"/>
 			</xs:extension>
 		</xs:complexContent>
@@ -559,7 +584,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:BoundedRef_T">
+			<xs:extension base="ocx:GUIDBoundedRef_T">
 				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Panel"/>
 			</xs:extension>
 		</xs:complexContent>
@@ -579,7 +604,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:BoundedRef_T">
+			<xs:extension base="ocx:GUIDBoundedRef_T">
 				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Stiffener"/>
 			</xs:extension>
 		</xs:complexContent>
@@ -610,7 +635,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:ReferenceBase_T">
+			<xs:extension base="ocx:GUIDReferenceBase_T">
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -788,7 +813,7 @@
 			<xs:documentation>Type definition</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:ReferenceBase_T">
+			<xs:extension base="ocx:GUIDReferenceBase_T">
 				<xs:attribute ref="ocx:refType" use="required" fixed="ocx:Vessel"/>
 			</xs:extension>
 		</xs:complexContent>

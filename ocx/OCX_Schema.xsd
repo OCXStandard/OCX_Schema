@@ -1849,9 +1849,9 @@
 			<xs:field xpath="@corner"/>
 		</xs:unique>
 	</xs:element>
-	<xs:complexType name="BracketParameters_T">
+	<xs:complexType name="CatalogueBracketParameters_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of Common parameters defining bracket configurations used in shipbuilding.</xs:documentation>
+			<xs:documentation>Type definition of the common bracket parameters without edge reinforcement data. Used directly by catalogue brackets, which are planar and unreinforced, and extended by BracketParameters_T. Introduced in 3.3.0.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element ref="ocx:ArmLengthU"/>
@@ -1886,15 +1886,12 @@
 					</xs:annotation>
 				</xs:element>
 			</xs:choice>
-			<xs:element ref="ocx:FlangeEdgeReinforcement" minOccurs="0"/>
 		</xs:sequence>
-		<xs:attribute ref="ocx:hasEdgeReinforcement" use="required"/>
 		<xs:attribute name="numberOfSupports" type="xs:int">
 			<xs:annotation>
 				<xs:documentation>Number of supported (welded) bracket edges.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
-		<xs:attribute ref="ocx:reinforcementType"/>
 		<xs:attribute name="bracketShape" use="optional">
 			<xs:annotation>
 				<xs:documentation>Optional bracket shape classification. If omitted, or if the bracket is neither triangular nor rectangular, the OuterContour defines the shape. If given, the shape shall be consistent with the OuterContour. Introduced in 3.3.0.</xs:documentation>
@@ -1915,6 +1912,29 @@
 			</xs:simpleType>
 		</xs:attribute>
 	</xs:complexType>
+	<xs:complexType name="BracketParameters_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of Common parameters defining bracket configurations used in shipbuilding. From 3.3.0 it extends CatalogueBracketParameters_T with the edge reinforcement data; the content model is unchanged from 3.2.0.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:CatalogueBracketParameters_T">
+				<xs:sequence>
+					<xs:element ref="ocx:FlangeEdgeReinforcement" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute ref="ocx:hasEdgeReinforcement" use="required"/>
+				<xs:attribute ref="ocx:reinforcementType"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="CatalogueBracketParameters" type="ocx:CatalogueBracketParameters_T">
+		<xs:annotation>
+			<xs:documentation>Parameters of a catalogue bracket: the bracket parameters without edge reinforcement data. In catalogue space UDirection = (1, 0, 0), VDirection = (0, 1, 0) and Origin = (0, 0, 0) by convention. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+		<xs:unique name="CatalogueBracketCopeCornerUnique">
+			<xs:selector xpath="ocx:BracketCope"/>
+			<xs:field xpath="@corner"/>
+		</xs:unique>
+	</xs:element>
 	<xs:attribute name="reinforcementType">
 		<xs:annotation>
 			<xs:documentation>Enumerator of bracket edge reinforcement types.</xs:documentation>
@@ -5156,7 +5176,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 	</xs:complexType>
 	<xs:element name="CatalogueBracket" type="ocx:CatalogueBracket_T">
 		<xs:annotation>
-			<xs:documentation>One standard bracket definition holding the invariant data: parameters and the outer contour in 2D catalogue space (z = 0 plane). Catalogue frame: corner C1 (the bracket Origin) is at (0, 0, 0); side S1 runs along +x, which is the bracket UDirection; the bracket lies in the xy-plane with its normal along +z, so corners and sides are numbered counter-clockwise when viewed from +z. Introduced in 3.3.0.</xs:documentation>
+			<xs:documentation>One standard bracket definition holding the invariant data: parameters and the outer contour in 2D catalogue space (z = 0 plane). Catalogue frame: corner C1 (the bracket Origin) is at (0, 0, 0); side S1 runs along +x, which is the bracket UDirection; the bracket lies in the xy-plane with its normal along +z, so corners and sides are numbered counter-clockwise when viewed from +z. The UDirection, VDirection and Origin of the CatalogueBracketParameters are therefore (1, 0, 0), (0, 1, 0) and (0, 0, 0); the placement in the model is given solely by the occurrence Transformation. Catalogue brackets are planar and unreinforced; reinforced (e.g. flanged) or non-planar brackets are instantiated directly (Bracket Mode 1). Introduced in 3.3.0.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="CatalogueBracket_T">
@@ -5166,7 +5186,7 @@ either a sweep direction and length or a sweep curve.</xs:documentation>
 		<xs:complexContent>
 			<xs:extension base="ocx:DescriptionBase_T">
 				<xs:sequence>
-					<xs:element ref="ocx:BracketParameters"/>
+					<xs:element ref="ocx:CatalogueBracketParameters"/>
 					<xs:element ref="ocx:OuterContour">
 						<xs:annotation>
 							<xs:documentation>The bracket outer contour in 2D catalogue space (z = 0 plane).</xs:documentation>

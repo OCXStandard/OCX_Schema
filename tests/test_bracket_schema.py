@@ -144,3 +144,44 @@ def test_mode2_bracket_is_valid(schema):
 )
 def test_mode2_bracket_is_invalid(schema, doc):
     assert errors(schema, doc) != []
+
+
+@pytest.mark.parametrize(
+    "params",
+    [PARAMS, PARAMS + cope(1) + cope(2)],
+    ids=["plain", "copes"],
+)
+def test_catalogue_bracket_is_valid(schema, params):
+    assert errors(schema, catalogue_bracket(params)) == []
+
+
+@pytest.mark.parametrize(
+    "doc",
+    [
+        pytest.param(catalogue_bracket(PARAMS + FLANGE), id="flange"),
+        pytest.param(
+            catalogue_bracket(PARAMS, params_attrs=' ocx:hasEdgeReinforcement="false"'),
+            id="has-edge-reinforcement",
+        ),
+        pytest.param(
+            catalogue_bracket(PARAMS, params_attrs=' ocx:reinforcementType="FacePlate"'),
+            id="reinforcement-type",
+        ),
+        pytest.param(catalogue_bracket(PARAMS + cope(1) + cope(1)), id="duplicate-cope-corner"),
+        pytest.param(
+            catalogue_bracket(
+                PARAMS,
+                params_tag="BracketParameters",
+                params_attrs=' ocx:hasEdgeReinforcement="false"',
+            ),
+            id="bracket-parameters",
+        ),
+    ],
+)
+def test_catalogue_bracket_is_invalid(schema, doc):
+    assert errors(schema, doc) != []
+
+
+def test_mode1_bracket_parameters_still_require_has_edge_reinforcement(schema):
+    doc = mode1().replace(' ocx:hasEdgeReinforcement="true"', "")
+    assert errors(schema, doc) != []

@@ -19,6 +19,7 @@ and this project adheres to the Python [PEP 440 versioning recommendations](http
 Backward compatible with 3.2.0, apart from the namespace (``V330``).
 
 ### Documentation
+* [HoleContourRef requires GUIDRef but Hole2DContour GUIDRef is optional #284](https://github.com/OCXStandard/OCX_Schema/issues/284): a ``Hole2DContour`` referenced by a ``HoleContourRef`` must carry a ``GUIDRef`` (best practice; schema unchanged).
 * [CutBy's description #279](https://github.com/OCXStandard/OCX_Schema/issues/279): a given cut-out is defined either on the Panel or on the Plate, not on both.
 * [Bracket moulded weight and CoG #276](https://github.com/OCXStandard/OCX_Schema/issues/276): bracket MassProperties include bracket stiffeners and edge reinforcement.
 * [EndCut parameter definition #273](https://github.com/OCXStandard/OCX_Schema/issues/273): ``WebCutBackAngle`` is measured from the stiffener longitudinal direction (2023 agreement).

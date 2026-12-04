@@ -58,16 +58,26 @@ New sequence:
 5. `OuterContour` (required, new) — the final, trimmed bracket contour in 3D
    model space, as in Mode 1. It lies in the bracket plane defined by the
    `Transformation` (Origin, PrimaryAxis, SecondaryAxis).
-6. `UnboundedGeometry` (optional)
-7. `BracketSupports` (required, replaces optional `BracketTopology`) — ordered
+6. `BracketSupports` (required, replaces optional `BracketTopology`) — ordered
    sides S1..Sn, n = 3..5; legacy `LimitedBy` is not allowed in Mode 2.
-8. `CutBy` (optional)
-9. `InnerContour` (0..n)
-10. `StiffenedBy` (optional)
+7. `CutBy` (optional)
+8. `InnerContour` (0..n)
+9. `StiffenedBy` (optional)
+
+`UnboundedGeometry` is removed from Mode 2. A catalogue bracket is planar: its
+(web) surface is the plane through the `Transformation` Origin with normal
+PrimaryAxis x SecondaryAxis, and `OuterContour` bounds that plane.
 
 Mode 2 documentation is updated to state the split of responsibility: catalogue
 = parameters + nominal 2D contour; occurrence = placement, final 3D contour,
 supports, material and instance features.
+
+### 2a. Choice between Mode 1 and Mode 2
+
+The existing `Bracket_T` choice is kept. Mode 2 is for planar, parametric
+brackets from the catalogue. Brackets that cannot be expressed this way (e.g.
+non-planar or otherwise non-standard brackets) use Mode 1 (inline definition,
+with optional `UnboundedGeometry`). The `Bracket_T` documentation states this.
 
 ### 3. Catalogue entries (no structural change)
 
@@ -75,6 +85,11 @@ supports, material and instance features.
 in catalogue space, `UDirection` = (1, 0, 0), `VDirection` = (0, 1, 0) and
 `Origin` = (0, 0, 0) by convention; placement in the model is given solely by the
 occurrence's `Transformation`.
+
+A catalogue entry may include `FlangeEdgeReinforcement` (a parametric bent
+flange is invariant data; the web remains planar). The flange geometry of an
+occurrence is derived from these parameters, its final `OuterContour` and the
+`flangeDirection` relative to the bracket normal.
 
 ### 4. Changelog
 
@@ -96,4 +111,5 @@ Compile the schema offline with `xmlschema` (UnitsML mapped to
 - invalid: Mode 2 without `OuterContour`;
 - invalid: Mode 2 using `LimitedBy`;
 - invalid: Mode 2 with fewer than 3 supports;
+- invalid: Mode 2 with `UnboundedGeometry`;
 - valid: existing Mode 1 bracket with `LimitedBy` (regression).

@@ -1625,9 +1625,21 @@
 			<xs:documentation>Side S5 of the bracket, from corner C5 back to corner C1. Introduced in 3.3.0.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+	<xs:group name="BracketSupports">
+		<xs:annotation>
+			<xs:documentation>The ordered bracket supports Support1Limit..SupportnLimit, one element per bracket side, n = 3..5. Numbering scheme: the corners C1..Cn and sides S1..Sn are numbered counter-clockwise about the bracket normal (UDirection x VDirection, right-hand rule), starting at corner C1, which is the bracket Origin. Side Sk runs from corner Ck to corner Ck+1, and side Sn closes the contour back to C1. Every side is listed; a side that is not connected to another object (a free edge) is given by FreeEdgeCurve3D. Introduced in 3.3.0.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="ocx:Support1Limit"/>
+			<xs:element ref="ocx:Support2Limit"/>
+			<xs:element ref="ocx:Support3Limit"/>
+			<xs:element ref="ocx:Support4Limit" minOccurs="0"/>
+			<xs:element ref="ocx:Support5Limit" minOccurs="0"/>
+		</xs:sequence>
+	</xs:group>
 	<xs:group name="BracketTopology">
 		<xs:annotation>
-			<xs:documentation>Bracket topology: EITHER the legacy unordered LimitedBy set (DEPRECATED since 3.3.0) OR the ordered Support1Limit..SupportnLimit sequence, one element per bracket side, n = 3..5. Numbering scheme: the corners C1..Cn and sides S1..Sn are numbered counter-clockwise about the bracket normal (UDirection x VDirection, right-hand rule), starting at corner C1, which is the bracket Origin. Side Sk runs from corner Ck to corner Ck+1, and side Sn closes the contour back to C1. Every side is listed; a side that is not connected to another object (a free edge) is given by FreeEdgeCurve3D.</xs:documentation>
+			<xs:documentation>Bracket topology of an inline (Mode 1) bracket: EITHER the legacy unordered LimitedBy set (DEPRECATED since 3.3.0) OR the ordered BracketSupports sequence.</xs:documentation>
 		</xs:annotation>
 		<xs:choice>
 			<xs:element ref="ocx:LimitedBy">
@@ -1635,13 +1647,7 @@
 					<xs:documentation>DEPRECATED since 3.3.0 for Bracket: superseded by the ordered SupportNLimit elements. Retained for backward compatibility.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:sequence>
-				<xs:element ref="ocx:Support1Limit"/>
-				<xs:element ref="ocx:Support2Limit"/>
-				<xs:element ref="ocx:Support3Limit"/>
-				<xs:element ref="ocx:Support4Limit" minOccurs="0"/>
-				<xs:element ref="ocx:Support5Limit" minOccurs="0"/>
-			</xs:sequence>
+			<xs:group ref="ocx:BracketSupports"/>
 		</xs:choice>
 	</xs:group>
 	<xs:complexType name="StructurePart_T" abstract="true">
@@ -1858,7 +1864,7 @@
 			</xs:element>
 			<xs:element ref="ocx:Origin">
 				<xs:annotation>
-					<xs:documentation>The origin or root point of the Bracket. It is also corner C1 of the bracket corner and side numbering (see BracketTopology).</xs:documentation>
+					<xs:documentation>The origin or root point of the Bracket. It is also corner C1 of the bracket corner and side numbering (see BracketSupports).</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element ref="ocx:Unose" minOccurs="0"/>
@@ -2007,7 +2013,7 @@
 	</xs:element>
 	<xs:complexType name="BracketCope_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of a cope at a bracket corner. A bracket cope can only sit at a corner. The cope's local u-v space has its origin at corner Ck. The local u direction runs along side Sk, away from Ck; the local v direction runs along side Sk-1 (Sn for C1), away from Ck. Corners and sides are numbered as defined for BracketTopology. CopeLength is measured along u and CopeHeight along v, from Ck to the centre of the cope radius. Introduced in 3.3.0.</xs:documentation>
+			<xs:documentation>Type definition of a cope at a bracket corner. A bracket cope can only sit at a corner. The cope's local u-v space has its origin at corner Ck. The local u direction runs along side Sk, away from Ck; the local v direction runs along side Sk-1 (Sn for C1), away from Ck. Corners and sides are numbered as defined for BracketSupports. CopeLength is measured along u and CopeHeight along v, from Ck to the centre of the cope radius. Introduced in 3.3.0.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:FeatureCope_T">

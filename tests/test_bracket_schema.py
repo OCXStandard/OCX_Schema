@@ -11,7 +11,7 @@ import pytest
 import xmlschema
 
 ROOT = Path(__file__).resolve().parents[1]
-OCX_NS = "https://3docx.org/fileadmin//ocx_schema//V330//OCX_Schema.xsd"
+OCX_NS = "https://3docx.org/fileadmin//ocx_schema//V330rc1//OCX_Schema.xsd"
 UNITSML_NS = "urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18"
 GUID = "123e4567-e89b-12d3-a456-426614174000"
 

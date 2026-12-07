@@ -16,7 +16,10 @@ and this project adheres to the Python [PEP 440 versioning recommendations](http
 
 ## [3.3.0rc1] - 2026-12-07
 
-Release candidate 1 for 3.3.0. Backward compatible with 3.2.0, apart from the namespace (``V330rc1``).
+Release candidate 1 for 3.3.0. Bump to 3.3.0rc1 and publish release candidate. Backward compatible with 3.2.0, apart from the namespace (``V330rc1``).
+
+### Changed
+* CI: merging a release PR to ``working_draft`` publishes the package to PyPI and creates the ``v<version>`` tag, if the ``pyproject.toml`` version is not tagged yet.
 
 ### Documentation
 * [HoleContourRef requires GUIDRef but Hole2DContour GUIDRef is optional #284](https://github.com/OCXStandard/OCX_Schema/issues/284): a ``Hole2DContour`` referenced by a ``HoleContourRef`` must carry a ``GUIDRef`` (best practice; schema unchanged).

@@ -282,7 +282,7 @@ wheels = [
 
 [[package]]
 name = "ocx"
-version = "3.2.0"
+version = "3.3.0rc1"
 source = { editable = "." }
 dependencies = [
     { name = "typing-extensions" },

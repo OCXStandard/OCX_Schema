@@ -37,6 +37,12 @@ see the [PEP 440](https://peps.python.org/pep-0440/) for a detailed explanation.
 The Python [``tbump``](https://pypi.org/project/tbump/) tool is used to automate and bump schema versions. tbump also provides the possibility for pre- and post-commit actions.
 The project config file ``pyproject.toml`` contains the tbump settings.
 
+### Publishing to PyPI
+
+Bump the version on a release branch (``tbump --no-tag --no-push <version>``) and open a PR to ``working_draft``.
+When the PR is merged, the ``python-publish.yml`` workflow publishes the package to PyPI and creates the ``v<version>`` tag,
+unless that tag already exists. Pushing a ``v<version>`` tag that matches the ``pyproject.toml`` version also publishes.
+
 ### Usage
 
 Assume that the current schema version is ``2.8.6``. To bump the schema version to the pre-release ``alpha`` version, the following command can be issued:

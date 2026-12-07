@@ -10,16 +10,48 @@
 
 name: Publish Python 🐍 distribution 📦 to PyPI and TestPyPI
 
+# Publishing happens when a release PR is merged to working_draft: if the pyproject.toml
+# version has no v<version> tag yet, the package is built, published and the tag is created.
+# Pushing a v* tag manually still publishes, provided the tag matches the pyproject.toml version.
 on:
   workflow_dispatch:
   push:
+    branches:
+      - working_draft
     tags:
       - 'v*'
 permissions:
   contents: read
 jobs:
+  check-version:
+    name: Check if the version is unreleased
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match the pyproject.toml version $version"
+              exit 1
+            fi
+            release=true
+          elif git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "Version $version is already tagged, nothing to publish."
+            release=false
+          else
+            release=true
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
   build:
     name: Build distribution 📦
+    needs: check-version
+    if: needs.check-version.outputs.release == 'true'
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
@@ -63,3 +95,22 @@ jobs:
         path: dist/
     - name: Publish distribution 📦 to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
+  tag-release:
+    name: Tag the published version
+    needs:
+    - check-version
+    - publish-to-pypi
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create and push the v<version> tag
+        env:
+          VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "OCX Schema $VERSION"
+          git push origin "v$VERSION"
